@@ -205,81 +205,106 @@
     /* Clean Executive PDF Print Styles */
     @media print {
       @page {
-        size: A4;
-        margin: 10mm 12mm;
+        size: A4 portrait;
+        margin: 8mm 10mm;
       }
-    
-      /* Esconde apenas navegacao e botoes de acao */
+
+      /* Escala todas as medidas rem do Tailwind proporcionalmente para A4 */
+      html {
+        font-size: 11px !important;
+      }
+
       header,
       nav,
       .no-print,
       #mobile-menu,
-      #case-filter-bar {
+      #case-filter-bar,
+      #system [class*="lg:hidden"] {
         display: none !important;
       }
-    
+
       body {
         background: #FFFFFF !important;
         color: #111827 !important;
-        font-size: 9.5pt !important;
-        line-height: 1.38 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-    
-      /* Remove paddings excessivos de secao para caber com folga */
+
+      /* Mantem o titulo do Hero proporcional na Pagina 1 */
+      h1 {
+        font-size: 24pt !important;
+        line-height: 1.15 !important;
+      }
+
       section {
-        padding-top: 14px !important;
-        padding-bottom: 14px !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
         margin: 0 !important;
       }
-    
-      /* Evita que o titulo da secao fique orfao na pagina 3 */
+
       h1, h2, h3, h4 {
         break-after: avoid !important;
         page-break-after: avoid !important;
       }
-    
-      /* Mantem os 4 modulos da Arquitetura em grade 2x2 compacta na pagina 2 */
+
+      /* Coloca os 4 modulos da Arquitetura em linha para caber junto com o Hero na Pagina 1 */
       #system .grid,
       .system-grid {
         display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 10px !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 8px !important;
       }
-    
-      /* Trava cada estudo de caso para nao vazar 3 linhas na pagina seguinte */
+
+      /* Inicia os Estudos de Caso limpos no topo da Pagina 2 */
+      #cases,
+      #case-studies,
+      section:has([id^="case-"]) {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      /* Fecha cada estudo de caso inteiro em 1 unica pagina */
       article,
       .case-card,
       [id^="case-"] {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
-        padding: 14px 16px !important;
-        margin-bottom: 12px !important;
+        padding: 10px 14px !important;
+        margin-bottom: 10px !important;
         box-shadow: none !important;
       }
-    
-      /* Compacta listas e rodapes internos dos cases */
+
+      /* Forca os cases 02, 03 e 04 a comecarem sempre no topo de uma nova folha */
+      [id^="case-"] + [id^="case-"],
+      article + article {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
       [id^="case-"] p,
       [id^="case-"] li {
-        font-size: 8.5pt !important;
-        line-height: 1.32 !important;
+        font-size: 7.8pt !important;
+        line-height: 1.26 !important;
       }
-    
+
       [id^="case-"] ul,
       [id^="case-"] ol {
-        margin-top: 4px !important;
-        margin-bottom: 4px !important;
+        margin-top: 3px !important;
+        margin-bottom: 3px !important;
       }
-    
-      /* Forca todos os blocos de detalhes tecnicos abertos na impressao */
+
       details,
       .case-details {
         display: block !important;
         break-inside: avoid !important;
       }
-    
-      /* Mantem AI Lab e Principios juntos em blocos limpos */
+
+      /* Agrupa AI Lab, Principios e Contato limpos na pagina final */
+      #ai-lab {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
       #ai-lab,
       #principles,
       #contact {
