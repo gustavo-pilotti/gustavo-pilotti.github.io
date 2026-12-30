@@ -204,26 +204,90 @@
 
     /* Clean Executive PDF Print Styles */
     @media print {
-      body {
-        background: #FFFFFF !important;
-        color: #1F2328 !important;
-        font-size: 10pt;
+      @page {
+        size: A4;
+        margin: 10mm 12mm;
       }
-      header, .no-print, #back-to-top, #toast-container, #mobile-drawer-overlay, #mobile-drawer-panel {
+    
+      /* Esconde apenas navegacao e botoes de acao */
+      header,
+      nav,
+      .no-print,
+      #mobile-menu,
+      #case-filter-bar {
         display: none !important;
       }
-      .hero-dot-grid {
-        background-image: none !important;
+    
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.38 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      section, article {
-        break-inside: avoid;
+    
+      /* Remove paddings excessivos de secao para caber com folga */
+      section {
+        padding-top: 14px !important;
+        padding-bottom: 14px !important;
+        margin: 0 !important;
+      }
+    
+      /* Evita que o titulo da secao fique orfao na pagina 3 */
+      h1, h2, h3, h4 {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+    
+      /* Mantem os 4 modulos da Arquitetura em grade 2x2 compacta na pagina 2 */
+      #system .grid,
+      .system-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+    
+      /* Trava cada estudo de caso para nao vazar 3 linhas na pagina seguinte */
+      article,
+      .case-card,
+      [id^="case-"] {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        padding: 14px 16px !important;
+        margin-bottom: 12px !important;
         box-shadow: none !important;
       }
-      a {
-        text-decoration: none !important;
-        color: inherit !important;
+    
+      /* Compacta listas e rodapes internos dos cases */
+      [id^="case-"] p,
+      [id^="case-"] li {
+        font-size: 8.5pt !important;
+        line-height: 1.32 !important;
+      }
+    
+      [id^="case-"] ul,
+      [id^="case-"] ol {
+        margin-top: 4px !important;
+        margin-bottom: 4px !important;
+      }
+    
+      /* Forca todos os blocos de detalhes tecnicos abertos na impressao */
+      details,
+      .case-details {
+        display: block !important;
+        break-inside: avoid !important;
+      }
+    
+      /* Mantem AI Lab e Principios juntos em blocos limpos */
+      #ai-lab,
+      #principles,
+      #contact {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
     }
+    
   </style>
 </head>
 <body class="font-sans text-ink antialiased selection:bg-accentSoft selection:text-accent">
@@ -338,8 +402,8 @@
           <span class="font-mono text-[11px] sm:text-xs font-semibold text-secondary tracking-wider uppercase" data-i18n="hero.badge">Growth, MarTech &amp; AI Operations Builder</span>
         </div>
 
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[48px] font-medium text-ink leading-[1.2] tracking-[-0.02em]" style="text-wrap: balance;" data-i18n="hero.title">
-          I turn complex marketing problems into production AI and MarTech systems that drive B2B revenue.
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[48px] font-medium text-ink tracking-[-0.02em]" style="text-wrap: balance; line-height: 1.24;" data-i18n="hero.title">
+          I turn complex marketing problems into production AI and MarTech systems that drive B2B&nbsp;revenue.
         </h1>
 
         <p class="mt-5 text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" data-i18n="hero.bio">
