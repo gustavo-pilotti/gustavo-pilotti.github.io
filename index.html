@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gustavo Pilotti · Growth, MarTech &amp; AI Operations Builder</title>
+  <meta name="description" content="Executive portfolio of Gustavo Pilotti, Growth, MarTech and AI Operations Builder. Production B2B SaaS systems covering conversational AI acquisition, AI quality gates, self-service landing page factory, and an MCP-powered Marketing OS." />
+
+  <!-- Google Fonts: Newsreader, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F8F9FA',
+            surface: '#FFFFFF',
+            ink: '#1F2328',
+            secondary: '#57606A',
+            muted: '#6E7781',
+            hairline: '#E0E3E7',
+            borderStrong: '#D0D7DE',
+            accent: '#1A73E8',
+            accentHover: '#1557B0',
+            accentSoft: '#E8F0FE',
+            positive: '#137333',
+            positiveSoft: '#E6F4EA',
+            amber: '#B06000',
+            amberSoft: '#FEF7E0',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          maxWidth: {
+            editorial: '1120px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Deterministic JS scrolling only: never set scroll-behavior: smooth on html */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html, body {
+      background-color: #F8F9FA;
+      color: #1F2328;
+      overflow-x: clip;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle dot-grid radial pattern behind Hero */
+    .hero-dot-grid {
+      background-image: radial-gradient(#D0D7DE 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Glassmorphic sticky header */
+    .glass-header {
+      background-color: rgba(248, 249, 250, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Active nav link state */
+    .nav-link {
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+    .nav-link.is-active {
+      color: #1A73E8;
+      background-color: #E8F0FE;
+    }
+
+    /* Responsive nav breakpoint at 900px */
+    @media (min-width: 901px) {
+      .desktop-nav { display: flex !important; }
+      .mobile-only-btn { display: none !important; }
+    }
+    @media (max-width: 900px) {
+      .desktop-nav { display: none !important; }
+      .mobile-only-btn { display: inline-flex !important; }
+    }
+
+    /* Mobile drawer transitions */
+    #mobile-drawer-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+    #mobile-drawer-overlay[data-open="true"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #mobile-drawer-panel {
+      transform: translateX(100%);
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #mobile-drawer-panel[data-open="true"] {
+      transform: translateX(0);
+    }
+
+    /* Native details/summary clean styling */
+    details.case-details > summary {
+      list-style: none;
+    }
+    details.case-details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.case-details[open] > summary .details-chevron {
+      transform: rotate(180deg);
+    }
+    .details-chevron {
+      transition: transform 200ms ease;
+    }
+
+    /* Subtle card elevation without translateY on anchor targets */
+    .elevate-card {
+      transition: box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .elevate-card:hover {
+      box-shadow: 0 4px 16px rgba(31, 35, 40, 0.05);
+      border-color: #D0D7DE;
+    }
+
+    /* 1.4s blue ring pulse when jumping to a specific case card */
+    @keyframes destinationPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.42);
+        border-color: #1A73E8;
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(26, 115, 232, 0);
+        border-color: #1A73E8;
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(26, 115, 232, 0);
+        border-color: #E0E3E7;
+      }
+    }
+    .highlight-pulse {
+      animation: destinationPulse 1.4s ease-out;
+    }
+
+    /* Hide scrollbar on horizontal quick-jump pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .details-chevron, #mobile-drawer-panel, #mobile-drawer-overlay, .elevate-card, .nav-link {
+        transition: none;
+      }
+      .highlight-pulse {
+        animation: none;
+      }
+    }
+
+    /* Clean Executive PDF Print Styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #1F2328 !important;
+        font-size: 10pt;
+      }
+      header, .no-print, #back-to-top, #toast-container, #mobile-drawer-overlay, #mobile-drawer-panel {
+        display: none !important;
+      }
+      .hero-dot-grid {
+        background-image: none !important;
+      }
+      section, article {
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+      a {
+        text-decoration: none !important;
+        color: inherit !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-ink antialiased selection:bg-accentSoft selection:text-accent">
+
+  <!-- STICKY GLASSMORPHIC HEADER WITH TOP 2PX READING PROGRESS BAR -->
+  <header id="site-header" class="glass-header sticky top-0 z-40 border-b border-hairline">
+    <!-- Top 2px Blue Reading Progress Bar -->
+    <div class="absolute top-0 left-0 right-0 h-[2px] bg-transparent overflow-hidden pointer-events-none" aria-hidden="true">
+      <div id="reading-progress-bar" class="h-full bg-accent w-0 transition-[width] duration-75 ease-out"></div>
+    </div>
+
+    <div class="max-w-editorial mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Monogram + Name -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg py-1 pr-2">
+        <span class="w-8 h-8 rounded-lg bg-ink text-white font-mono text-xs font-semibold flex items-center justify-center tracking-tight group-hover:bg-accent transition-colors shrink-0">GP</span>
+        <span class="font-semibold text-sm sm:text-[15px] text-ink tracking-tight truncate">Gustavo Pilotti</span>
+      </a>
+
+      <!-- Center: Desktop Nav (> 900px) -->
+      <nav aria-label="Primary Navigation" class="desktop-nav hidden items-center gap-1 text-sm font-medium text-secondary">
+        <a href="#system" class="nav-link px-3 py-2 rounded-lg hover:text-ink hover:bg-surface whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" data-section="system" data-i18n="nav.system">System</a>
+        <a href="#cases" class="nav-link px-3 py-2 rounded-lg hover:text-ink hover:bg-surface whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" data-section="cases" data-i18n="nav.cases">Case Studies</a>
+        <a href="#spotlight" class="nav-link px-3 py-2 rounded-lg hover:text-ink hover:bg-surface whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" data-section="spotlight" data-i18n="nav.lab">AI Lab</a>
+        <a href="#principles" class="nav-link px-3 py-2 rounded-lg hover:text-ink hover:bg-surface whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" data-section="principles" data-i18n="nav.principles">Principles</a>
+        <a href="#contact" class="nav-link px-3 py-2 rounded-lg hover:text-ink hover:bg-surface whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" data-section="contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Right: Always-visible EN | PT Toggle + Mobile Hamburger -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div role="group" aria-label="Language switcher" class="inline-flex items-center p-0.5 rounded-lg bg-surface border border-borderStrong">
+          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" aria-pressed="true" class="min-h-[36px] min-w-[38px] px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition-colors cursor-pointer bg-accentSoft text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">EN</button>
+          <button type="button" id="lang-btn-pt" onclick="setLanguage('pt')" aria-pressed="false" class="min-h-[36px] min-w-[38px] px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition-colors cursor-pointer text-secondary hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">PT</button>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileDrawer()" aria-expanded="false" aria-controls="mobile-drawer-panel" aria-label="Open navigation menu" class="mobile-only-btn hidden items-center justify-center w-11 h-11 rounded-lg border border-borderStrong bg-surface text-ink hover:bg-canvas transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <svg id="icon-hamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OVER DRAWER OVERLAY & PANEL -->
+  <div id="mobile-drawer-overlay" data-open="false" onclick="closeMobileDrawer()" class="fixed inset-0 z-40 bg-ink/35 backdrop-blur-[2px]" aria-hidden="true"></div>
+
+  <aside id="mobile-drawer-panel" data-open="false" aria-label="Mobile Navigation" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-[320px] bg-surface border-l border-borderStrong shadow-2xl overflow-y-auto">
+    <div class="px-5 py-4 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-hairline">
+        <span class="font-mono text-xs uppercase tracking-wider text-muted font-semibold" data-i18n="nav.menuTitle">Navigation</span>
+        <button type="button" id="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-lg text-secondary hover:text-ink hover:bg-canvas cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-1 text-sm font-medium text-ink">
+        <a href="#system" class="min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-canvas flex items-center justify-between">
+          <span data-i18n="nav.system">System</span>
+          <span class="font-mono text-xs text-muted" aria-hidden="true">→</span>
+        </a>
+        <a href="#cases" class="min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-canvas flex items-center justify-between">
+          <span data-i18n="nav.cases">Case Studies</span>
+          <span class="font-mono text-xs text-muted" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Shortcuts to all 4 Flagship Cases -->
+        <div class="ml-3 pl-3 border-l border-hairline flex flex-col gap-0.5 py-1 text-xs text-secondary">
+          <a href="#case-1" data-pulse="true" class="min-h-[44px] px-2.5 py-2.5 rounded-md hover:bg-canvas hover:text-accent flex items-center" data-i18n="quick.c1">01 Acquisition</a>
+          <a href="#case-2" data-pulse="true" class="min-h-[44px] px-2.5 py-2.5 rounded-md hover:bg-canvas hover:text-accent flex items-center" data-i18n="quick.c2">02 AI Governance</a>
+          <a href="#case-3" data-pulse="true" class="min-h-[44px] px-2.5 py-2.5 rounded-md hover:bg-canvas hover:text-accent flex items-center" data-i18n="quick.c3">03 LP Factory</a>
+          <a href="#case-4" data-pulse="true" class="min-h-[44px] px-2.5 py-2.5 rounded-md hover:bg-canvas hover:text-accent flex items-center" data-i18n="quick.c4">04 Marketing OS</a>
+        </div>
+
+        <a href="#spotlight" class="min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-canvas flex items-center justify-between">
+          <span data-i18n="nav.lab">AI Lab</span>
+          <span class="font-mono text-xs text-muted" aria-hidden="true">→</span>
+        </a>
+        <a href="#principles" class="min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-canvas flex items-center justify-between">
+          <span data-i18n="nav.principles">Principles</span>
+          <span class="font-mono text-xs text-muted" aria-hidden="true">→</span>
+        </a>
+        <a href="#contact" class="min-h-[44px] px-3 py-2.5 rounded-lg hover:bg-canvas flex items-center justify-between">
+          <span data-i18n="nav.contact">Contact</span>
+          <span class="font-mono text-xs text-muted" aria-hidden="true">→</span>
+        </a>
+      </nav>
+
+      <div class="pt-4 border-t border-hairline flex flex-col gap-2">
+        <a href="https://www.linkedin.com/in/gustavopilotti" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 py-2.5 rounded-lg bg-canvas border border-hairline text-xs font-medium text-ink flex items-center justify-between hover:border-accent">
+          <span>LinkedIn</span>
+          <span class="font-mono text-muted" aria-hidden="true">↗</span>
+        </a>
+        <a href="mailto:gustavopilotti@gmail.com" class="min-h-[44px] px-3 py-2.5 rounded-lg bg-canvas border border-hairline text-xs font-mono text-secondary flex items-center justify-between hover:border-accent">
+          <span class="truncate">gustavopilotti@gmail.com</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HERO SECTION -->
+  <section class="hero-dot-grid border-b border-hairline bg-canvas">
+    <div class="max-w-editorial mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 sm:pb-20">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-borderStrong mb-5">
+          <span class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+          <span class="font-mono text-[11px] sm:text-xs font-semibold text-secondary tracking-wider uppercase" data-i18n="hero.badge">Growth, MarTech &amp; AI Operations Builder</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-medium text-ink leading-[1.09] tracking-[-0.02em]" data-i18n="hero.title">
+          I turn complex marketing problems into production AI and MarTech systems that drive B2B revenue.
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-secondary leading-relaxed max-w-2xl" data-i18n="hero.bio">
+          Working directly with Marketing Leadership on priorities and business goals, I take open strategic challenges and own everything from 0-to-1 architecture and external API integrations to production rollout. Over the past year across a multi-vertical B2B SaaS operation, I built and shipped a connected stack covering 24/7 conversational AI acquisition, production AI quality gates, a self-service landing page factory, and an MCP-powered Marketing OS.
+        </p>
+
+        <!-- Hero CTAs + Direct Contact -->
+        <div class="no-print mt-7 flex flex-wrap items-center gap-3">
+          <a href="#cases" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-accent hover:bg-accentHover text-white text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+            <span data-i18n="hero.ctaCases">Explore Case Studies</span>
+            <span class="font-mono text-xs" aria-hidden="true">↓</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/gustavopilotti" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-lg bg-surface hover:bg-accentSoft/50 border border-borderStrong text-ink text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span>LinkedIn</span>
+            <span class="font-mono text-xs text-muted" aria-hidden="true">↗</span>
+          </a>
+
+          <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-surface hover:bg-canvas border border-borderStrong text-secondary hover:text-ink text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            <span data-i18n="hero.ctaPdf">Save Executive PDF</span>
+          </button>
+
+          <button type="button" onclick="copyEmail(this)" class="copy-email-btn inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-secondary hover:text-accent transition-colors font-mono text-xs cursor-pointer">
+            <span class="copy-email-label" data-i18n="hero.emailLabel">gustavopilotti@gmail.com</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Hero KPI Strip Cards -->
+      <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-surface border border-hairline rounded-xl p-5 elevate-card">
+          <div class="font-mono text-2xl sm:text-3xl font-semibold text-accent tabular-nums tracking-tight">14.5%</div>
+          <div class="mt-1.5 text-sm font-medium text-ink leading-snug" data-i18n="kpi.k1Title">New B2B customers originated</div>
+          <div class="mt-0.5 text-xs text-muted" data-i18n="kpi.k1Sub">~1 in 7 annual closed-won deals</div>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-xl p-5 elevate-card">
+          <div class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums tracking-tight">14s</div>
+          <div class="mt-1.5 text-sm font-medium text-ink leading-snug" data-i18n="kpi.k2Title">Median AI first response</div>
+          <div class="mt-0.5 text-xs text-muted" data-i18n="kpi.k2Sub">94.7% Sales CRM handoff rate</div>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-xl p-5 elevate-card">
+          <div class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums tracking-tight" data-i18n="kpi.k3Val">89 to 98</div>
+          <div class="mt-1.5 text-sm font-medium text-ink leading-snug" data-i18n="kpi.k3Title">Mobile PageSpeed (LPs &amp; site)</div>
+          <div class="mt-0.5 text-xs text-muted" data-i18n="kpi.k3Sub">19 vertical LPs · 64% faster decks</div>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-xl p-5 elevate-card">
+          <div class="font-mono text-2xl sm:text-3xl font-semibold text-positive tabular-nums tracking-tight">+63%</div>
+          <div class="mt-1.5 text-sm font-medium text-ink leading-snug" data-i18n="kpi.k4Title">Quarterly marketing output</div>
+          <div class="mt-0.5 text-xs text-muted" data-i18n="kpi.k4Sub">43% faster cycle (3.9 → 2.2 days)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-editorial mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- SECTION 1: CONNECTED GROWTH SYSTEM -->
+    <section id="system" class="py-14 sm:py-20">
+      <div class="max-w-2xl mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-accent font-semibold" data-i18n="sys.eyebrow">SYSTEM ARCHITECTURE</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink tracking-tight mt-1.5" data-i18n="sys.title">The Connected Growth System</h2>
+        <p class="text-sm sm:text-base text-secondary mt-2 leading-relaxed" data-i18n="sys.subtitle">
+          Four production systems built to work as one closed loop, from ad click and AI qualification to quality governance and operational telemetry. Click any module to jump directly to its case study.
+        </p>
+      </div>
+
+      <div class="bg-surface border border-hairline rounded-2xl p-5 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-stretch">
+          <!-- Node 01 -> Case 01 -->
+          <a href="#case-1" data-pulse="true" class="group relative flex flex-col justify-between p-5 rounded-xl bg-canvas border border-hairline hover:border-accent hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-accent">01</span>
+                <span class="font-mono text-xs text-muted group-hover:text-accent" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="font-semibold text-sm sm:text-[15px] text-ink mt-2" data-i18n="sys.n1Title">Conversational Acquisition</h3>
+              <p class="text-xs text-secondary mt-1.5 leading-relaxed" data-i18n="sys.n1Desc">WhatsApp AI → CRM → Revenue Ledger</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-hairline">
+              <span class="font-mono text-xs font-semibold text-positive tabular-nums" data-i18n="sys.n1Metric">14.5% new customers · 14s response</span>
+            </div>
+            <span class="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-surface border border-borderStrong items-center justify-center text-accent text-xs font-mono" aria-hidden="true">→</span>
+            <span class="flex lg:hidden justify-center text-accent font-mono text-xs mt-3 -mb-1" aria-hidden="true">↓</span>
+          </a>
+
+          <!-- Node 02 -> Case 02 -->
+          <a href="#case-2" data-pulse="true" class="group relative flex flex-col justify-between p-5 rounded-xl bg-canvas border border-hairline hover:border-accent hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-accent">02</span>
+                <span class="font-mono text-xs text-muted group-hover:text-accent" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="font-semibold text-sm sm:text-[15px] text-ink mt-2" data-i18n="sys.n2Title">AI Quality Gate</h3>
+              <p class="text-xs text-secondary mt-1.5 leading-relaxed" data-i18n="sys.n2Desc">Personas → 22-Criteria Judges → Release Gate</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-hairline">
+              <span class="font-mono text-xs font-semibold text-accent tabular-nums" data-i18n="sys.n2Metric">40% → 72% pass rate · 15% cost cap</span>
+            </div>
+            <span class="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-surface border border-borderStrong items-center justify-center text-accent text-xs font-mono" aria-hidden="true">→</span>
+            <span class="flex lg:hidden justify-center text-accent font-mono text-xs mt-3 -mb-1" aria-hidden="true">↓</span>
+          </a>
+
+          <!-- Node 03 -> Case 03 -->
+          <a href="#case-3" data-pulse="true" class="group relative flex flex-col justify-between p-5 rounded-xl bg-canvas border border-hairline hover:border-accent hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-accent">03</span>
+                <span class="font-mono text-xs text-muted group-hover:text-accent" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="font-semibold text-sm sm:text-[15px] text-ink mt-2" data-i18n="sys.n3Title">Self-Service LP Factory</h3>
+              <p class="text-xs text-secondary mt-1.5 leading-relaxed" data-i18n="sys.n3Desc">AI Copy → QA Gate → 6-min Deploy</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-hairline">
+              <span class="font-mono text-xs font-semibold text-positive tabular-nums" data-i18n="sys.n3Metric">19 LPs · 89 to 95 PageSpeed</span>
+            </div>
+            <span class="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-surface border border-borderStrong items-center justify-center text-accent text-xs font-mono" aria-hidden="true">→</span>
+            <span class="flex lg:hidden justify-center text-accent font-mono text-xs mt-3 -mb-1" aria-hidden="true">↓</span>
+          </a>
+
+          <!-- Node 04 -> Case 04 -->
+          <a href="#case-4" data-pulse="true" class="group flex flex-col justify-between p-5 rounded-xl bg-ink text-white border border-ink hover:bg-neutral-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-blue-300">04</span>
+                <span class="font-mono text-xs text-neutral-400 group-hover:text-white" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="font-semibold text-sm sm:text-[15px] text-white mt-2" data-i18n="sys.n4Title">AI-Native Marketing OS</h3>
+              <p class="text-xs text-neutral-300 mt-1.5 leading-relaxed" data-i18n="sys.n4Desc">400+ MCP Actions → Ads APIs → Telemetry</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-neutral-700">
+              <span class="font-mono text-xs font-semibold text-emerald-300 tabular-nums" data-i18n="sys.n4Metric">+63% output · 400+ MCP actions</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FLAGSHIP CASE STUDIES -->
+    <section id="cases" class="py-12 sm:py-16 border-t border-hairline">
+      <div class="mb-6">
+        <span class="font-mono text-xs uppercase tracking-widest text-accent font-semibold" data-i18n="cases.eyebrow">FLAGSHIP CASE STUDIES</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink tracking-tight mt-1.5" data-i18n="cases.title">Four Production Systems Built 0-to-1</h2>
+      </div>
+
+      <!-- Quick-Jump Pills + Master Expand/Collapse Button -->
+      <div class="no-print mb-10 flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-hairline">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+          <a href="#case-1" data-pulse="true" class="shrink-0 min-h-[40px] inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-borderStrong hover:border-accent hover:text-accent text-xs font-mono font-medium text-secondary transition-colors" data-i18n="quick.c1">01 Acquisition</a>
+          <a href="#case-2" data-pulse="true" class="shrink-0 min-h-[40px] inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-borderStrong hover:border-accent hover:text-accent text-xs font-mono font-medium text-secondary transition-colors" data-i18n="quick.c2">02 AI Governance</a>
+          <a href="#case-3" data-pulse="true" class="shrink-0 min-h-[40px] inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-borderStrong hover:border-accent hover:text-accent text-xs font-mono font-medium text-secondary transition-colors" data-i18n="quick.c3">03 LP Factory</a>
+          <a href="#case-4" data-pulse="true" class="shrink-0 min-h-[40px] inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-borderStrong hover:border-accent hover:text-accent text-xs font-mono font-medium text-secondary transition-colors" data-i18n="quick.c4">04 Marketing OS</a>
+        </div>
+
+        <button type="button" id="btn-master-accordion" onclick="toggleAllDetails()" class="shrink-0 self-start md:self-auto inline-flex items-center justify-center gap-2 min-h-[44px] md:min-h-[40px] px-4 py-2 rounded-lg bg-surface hover:bg-accentSoft/60 border border-borderStrong text-xs font-mono font-medium text-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span id="master-accordion-label" data-i18n="cases.expandAll">Expand all architecture details</span>
+        </button>
+      </div>
+
+      <div class="space-y-10 sm:space-y-12">
+
+        <!-- ================================================================
+             CASE 01: CONVERSATIONAL AI ACQUISITION & FULL-FUNNEL ATTRIBUTION
+        ================================================================ -->
+        <article id="case-1" class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 lg:p-10 elevate-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-xs font-semibold text-accent tracking-wider">CASE 01 · ACQUISITION &amp; ATTRIBUTION</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c1.scope">Multi-Vertical B2B SaaS · WhatsApp, CRM, Paid Media</span>
+          </div>
+
+          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink tracking-tight" data-i18n="c1.title">Conversational AI Acquisition &amp; Full-Funnel Attribution</h3>
+          <p class="mt-1.5 text-xs font-mono text-muted" data-i18n="c1.role">MarTech &amp; AI Operations Builder · 0-to-1 architecture, external integrations, and production ownership</p>
+
+          <!-- Executive 3-Column Summary -->
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline">
+            <div>
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.challenge">Challenge</h4>
+              <p class="text-sm text-secondary leading-relaxed" data-i18n="c1.challenge">High-intent B2B leads arriving outside business hours (29% after hours, 9% weekends) went cold before manual follow-up, while an end-to-end funnel audit uncovered 585 qualified conversations that never became CRM deals.</p>
+            </div>
+            <div class="md:border-l md:border-hairline md:pl-4">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.solution">Solution</h4>
+              <p class="text-sm text-secondary leading-relaxed" data-i18n="c1.solution">Conceived and built the operational routing, classification, and enrichment engine, configuring end-to-end integrations across WhatsApp Business, a 24/7 conversational AI agent, CRM round-robin routing, strict SLA alerts, and conversion-signal auditing.</p>
+            </div>
+            <div class="md:border-l md:border-hairline md:pl-4">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-positive mb-1.5" data-i18n="lbl.impact">Impact</h4>
+              <p class="text-sm text-ink leading-relaxed" data-i18n="c1.impact">Originated <strong>14.5% of all new B2B customers</strong> (~1 in 7) and <strong>13.9% of new first-year contract revenue</strong> (13.3% of new MRR), with a <strong>14-second</strong> median first response, <strong>94.7%</strong> Sales handoff reliability, and <strong>~425 estimated hours</strong> of SDR capacity returned.</p>
+            </div>
+          </div>
+
+          <!-- Visual Data Module: KPI Grid + Full-Funnel Progression -->
+          <div class="mt-6 space-y-5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              <div class="p-3.5 rounded-xl bg-positiveSoft border border-positive/20">
+                <div class="font-mono text-xl font-semibold text-positive tabular-nums">14.5%</div>
+                <div class="text-xs font-medium text-ink mt-1" data-i18n="c1.k1m">New Customers</div>
+                <div class="text-[11px] text-secondary mt-0.5" data-i18n="c1.k1c">~1 in 7 annual deals</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
+                <div class="font-mono text-xl font-semibold text-positive tabular-nums">13.9%</div>
+                <div class="text-xs font-medium text-ink mt-1" data-i18n="c1.k2m">First-Year Revenue</div>
+                <div class="text-[11px] text-secondary mt-0.5" data-i18n="c1.k2c">13.3% of new MRR</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
+                <div class="font-mono text-xl font-semibold text-ink tabular-nums">14s</div>
+                <div class="text-xs font-medium text-ink mt-1" data-i18n="c1.k3m">Median Response</div>
+                <div class="text-[11px] text-secondary mt-0.5" data-i18n="c1.k3c">90% within 39 seconds</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
+                <div class="font-mono text-xl font-semibold text-accent tabular-nums">94.7%</div>
+                <div class="text-xs font-medium text-ink mt-1" data-i18n="c1.k4m">Sales Handoff</div>
+                <div class="text-[11px] text-secondary mt-0.5" data-i18n="c1.k4c">4-week rolling (&gt;90% Nov)</div>
+              </div>
+              <div class="col-span-2 sm:col-span-1 p-3.5 rounded-xl bg-canvas border border-hairline">
+                <div class="font-mono text-xl font-semibold text-ink tabular-nums">~425h</div>
+                <div class="text-xs font-medium text-ink mt-1" data-i18n="c1.k5m">SDR Time Saved</div>
+                <div class="text-[11px] text-secondary mt-0.5" data-i18n="c1.k5c">2,125 leads at ~12m/lead</div>
+              </div>
+            </div>
+
+            <!-- Visual Full-Funnel Progression -->
+            <div class="p-4 sm:p-5 rounded-xl bg-canvas border border-hairline">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-3" data-i18n="c1.funnelTitle">Closed-Loop Attribution Flow</div>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs">
+                <div class="p-3 rounded-lg bg-surface border border-hairline">
+                  <span class="font-mono text-[10px] font-semibold text-accent">01</span>
+                  <div class="font-medium text-ink mt-0.5" data-i18n="c1.f1">Tracked Entry</div>
+                  <div class="text-[11px] text-muted mt-0.5" data-i18n="c1.f1s">Ads, LPs, QR codes</div>
+                </div>
+                <div class="p-3 rounded-lg bg-surface border border-hairline">
+                  <span class="font-mono text-[10px] font-semibold text-accent">02</span>
+                  <div class="font-medium text-ink mt-0.5" data-i18n="c1.f2">24/7 AI Qualification</div>
+                  <div class="text-[11px] text-muted mt-0.5" data-i18n="c1.f2s">14s median reply</div>
+                </div>
+                <div class="p-3 rounded-lg bg-surface border border-hairline">
+                  <span class="font-mono text-[10px] font-semibold text-accent">03</span>
+                  <div class="font-medium text-ink mt-0.5" data-i18n="c1.f3">OS Classification</div>
+                  <div class="text-[11px] text-muted mt-0.5" data-i18n="c1.f3s">Lead vs. support/spam</div>
+                </div>
+                <div class="p-3 rounded-lg bg-surface border border-hairline">
+                  <span class="font-mono text-[10px] font-semibold text-accent">04</span>
+                  <div class="font-medium text-ink mt-0.5" data-i18n="c1.f4">CRM + 4h/24h SLA</div>
+                  <div class="text-[11px] text-muted mt-0.5" data-i18n="c1.f4s">94.7% handoff rate</div>
+                </div>
+                <div class="p-3 rounded-lg bg-positiveSoft border border-positive/20">
+                  <span class="font-mono text-[10px] font-semibold text-positive">05</span>
+                  <div class="font-medium text-ink mt-0.5" data-i18n="c1.f5">15-min Revenue Sync</div>
+                  <div class="text-[11px] text-positive mt-0.5" data-i18n="c1.f5s">Weekly Pulse Report</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable Deep-Dive (<details>) -->
+          <details class="case-details mt-6 pt-5 border-t border-hairline">
+            <summary class="no-print min-h-[44px] flex items-center justify-between gap-3 text-sm font-medium text-accent hover:text-accentHover cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md">
+              <span data-i18n="cases.toggleDetails">Architecture, Strategy &amp; Governance</span>
+              <svg class="details-chevron w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+
+            <div class="pt-5 space-y-6 text-sm text-secondary leading-relaxed">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.strategy">Strategy &amp; Key Decisions</h4>
+                  <ul class="space-y-2 list-disc pl-4">
+                    <li data-i18n="c1.s1"><strong>Handoff as a tracked funnel stage:</strong> Every qualified lead requires context, owner, and deadline, or surfaces explicitly as weekly leakage.</li>
+                    <li data-i18n="c1.s2"><strong>Single source of truth with Sales:</strong> Aligned attribution strictly with Sales' master contract ledger rather than marketing-only counts.</li>
+                    <li data-i18n="c1.s3"><strong>Visit-to-contract tracking:</strong> Configured tracked short links connecting campaign clicks directly to WhatsApp conversations and CRM outcomes.</li>
+                    <li data-i18n="c1.s4"><strong>Conversion-signal governance:</strong> Audited outbound Meta CAPI and Google Ads events and specified pre-classification gating rules to block spam and disqualified traffic from distorting automated bidding.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">5-Step System Architecture</h4>
+                  <ol class="space-y-2 list-decimal pl-4">
+                    <li data-i18n="c1.a1"><strong>Tracked entry links:</strong> Ads, LPs, and QR codes capture campaign and visit origin.</li>
+                    <li data-i18n="c1.a2"><strong>24/7 AI qualification:</strong> Official WhatsApp agent diagnoses buyer pain points and company profile immediately.</li>
+                    <li data-i18n="c1.a3"><strong>Internal Marketing OS classification:</strong> Separates genuine market leads from support, recruitment, and spam while enriching company profiles.</li>
+                    <li data-i18n="c1.a4"><strong>Automated Bitrix24 CRM handoff &amp; SLAs:</strong> Round-robin executive routing requiring mandatory fields (name, company, intent), sending undefined leads to triage and firing SLA alerts at 4 business hours (rep) and 24 business hours (vertical manager).</li>
+                    <li data-i18n="c1.a5"><strong>Closed-loop reporting:</strong> 15-minute pipeline and contract return sync powering weekly executive reporting (Pulse Report).</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-muted mr-1" data-i18n="lbl.tools">Ecosystem &amp; Tools:</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c1.tools">WhatsApp Business · Conversational AI Platform · Custom Marketing OS · CRM Sync Middleware · Bitrix24 · Meta CAPI &amp; Google Ads Offline Conversions</span>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- ================================================================
+             CASE 02: PRODUCTION AI GOVERNANCE & EVALUATION FRAMEWORK
+        ================================================================ -->
+        <article id="case-2" class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 lg:p-10 elevate-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-xs font-semibold text-accent tracking-wider">CASE 02 · AI GOVERNANCE &amp; EVALS</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c2.scope">Customer-Facing Conversational AI &amp; Team-Wide LLM Standards</span>
+          </div>
+
+          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink tracking-tight" data-i18n="c2.title">Production AI Governance &amp; Evaluation Framework</h3>
+          <p class="mt-1.5 text-xs font-mono text-muted" data-i18n="c2.role">AI Operations Builder · 0-to-1 evaluation suite design, multi-model orchestration, and governance protocol</p>
+
+          <!-- Executive 3-Column Summary -->
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline">
+            <div>
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.challenge">Challenge</h4>
+              <p class="text-sm text-secondary leading-relaxed" data-i18n="c2.challenge">Iterating on a live B2B sales agent relied on subjective perception with high silent regression risk, legacy prompts hit character limits with conflicting rules, and unthrottled testing plus unstructured LLM habits drove runaway AI spend (75% of team token spend went to re-reading long threads).</p>
+            </div>
+            <div class="md:border-l md:border-hairline md:pl-4">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.solution">Solution</h4>
+              <p class="text-sm text-secondary leading-relaxed" data-i18n="c2.solution">Designed and built an isolated staging evaluation and release-gating suite powered by buyer personas from 17,740 anonymized messages, multi-provider LLM-as-a-Judge scoring across 22 criteria, tiered cost ceilings, and a 57-item modular agent protocol.</p>
+            </div>
+            <div class="md:border-l md:border-hairline md:pl-4">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-positive mb-1.5" data-i18n="lbl.impact">Impact</h4>
+              <p class="text-sm text-ink leading-relaxed" data-i18n="c2.impact">Lifted staging benchmark pass rates from <strong>40% to 72%</strong> overall (+32 pp), <strong>12% to 95%</strong> on brand voice adherence (+83 pp), and <strong>31% to 69%</strong> on commercial quality (+38 pp), while instituting a hard <strong>15% testing budget ceiling</strong> after diagnosing <strong>88%</strong> unthrottled eval overhead.</p>
+            </div>
+          </div>
+
+          <!-- Visual Data Module: Paired Benchmark Bars + Cost Governance Callout -->
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div class="lg:col-span-7 p-5 rounded-xl bg-canvas border border-hairline space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted" data-i18n="c2.vizTitle">Staging Benchmark: Legacy vs. v2 Architecture</h4>
+                <div class="flex items-center gap-3 text-[11px] font-mono text-secondary shrink-0">
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-borderStrong inline-block"></span><span data-i18n="c2.leg">Legacy</span></span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-accent inline-block"></span>v2</span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs gap-2">
+                  <span class="font-medium text-ink" data-i18n="c2.b1">Overall Pass Rate (22 Criteria)</span>
+                  <span class="font-mono font-semibold text-positive tabular-nums shrink-0">40% → 72% (+32 pp)</span>
+                </div>
+                <div class="space-y-1">
+                  <div class="h-2 rounded-full bg-surface overflow-hidden"><div class="h-full bg-borderStrong rounded-full" style="width: 40%"></div></div>
+                  <div class="h-2 rounded-full bg-accentSoft overflow-hidden"><div class="h-full bg-accent rounded-full" style="width: 72%"></div></div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs gap-2">
+                  <span class="font-medium text-ink" data-i18n="c2.b2">Brand Voice Adherence</span>
+                  <span class="font-mono font-semibold text-positive tabular-nums shrink-0">12% → 95% (+83 pp)</span>
+                </div>
+                <div class="space-y-1">
+                  <div class="h-2 rounded-full bg-surface overflow-hidden"><div class="h-full bg-borderStrong rounded-full" style="width: 12%"></div></div>
+                  <div class="h-2 rounded-full bg-positiveSoft overflow-hidden"><div class="h-full bg-positive rounded-full" style="width: 95%"></div></div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs gap-2">
+                  <span class="font-medium text-ink" data-i18n="c2.b3">Commercial Quality</span>
+                  <span class="font-mono font-semibold text-positive tabular-nums shrink-0">31% → 69% (+38 pp)</span>
+                </div>
+                <div class="space-y-1">
+                  <div class="h-2 rounded-full bg-surface overflow-hidden"><div class="h-full bg-borderStrong rounded-full" style="width: 31%"></div></div>
+                  <div class="h-2 rounded-full bg-accentSoft overflow-hidden"><div class="h-full bg-accent rounded-full" style="width: 69%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cost Governance Callout + Methodological Note -->
+            <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+              <div class="p-5 rounded-xl bg-amberSoft border border-amber/20 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber" data-i18n="c2.costTag">COST GOVERNANCE</span>
+                  <div class="mt-2 font-mono text-xl font-semibold text-ink tabular-nums">88% → 15% cap</div>
+                  <p class="mt-2 text-xs text-secondary leading-relaxed" data-i18n="c2.costDesc">
+                    Diagnosed 88% unthrottled testing overhead in monthly AI spend. Instituted tiered pre-checks plus a hard 15% production ceiling with pre-run cost estimation before every eval cycle.
+                  </p>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-muted leading-relaxed italic px-1" data-i18n="c2.note">
+                Methodological note: Controlled staging simulator metrics validating release readiness prior to live traffic exposure, independent of full-year historical sales attribution.
+              </p>
+            </div>
+          </div>
+
+          <!-- Expandable Deep-Dive (<details>) -->
+          <details class="case-details mt-6 pt-5 border-t border-hairline">
+            <summary class="no-print min-h-[44px] flex items-center justify-between gap-3 text-sm font-medium text-accent hover:text-accentHover cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md">
+              <span data-i18n="cases.toggleDetails">Architecture, Strategy &amp; Governance</span>
+              <svg class="details-chevron w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+
+            <div class="pt-5 space-y-6 text-sm text-secondary leading-relaxed">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.strategy">Strategy &amp; Key Decisions</h4>
+                  <ul class="space-y-2 list-disc pl-4">
+                    <li data-i18n="c2.s1"><strong>Zero-regression automated release gate:</strong> Blocks any candidate underperforming live production and always requires named human approval before publication.</li>
+                    <li data-i18n="c2.s2"><strong>Staging-first sandbox isolation:</strong> Never tests prompt or knowledge updates on live prospects.</li>
+                    <li data-i18n="c2.s3"><strong>3-layer modular 57-item protocol:</strong> Separates Role, Industry Vertical, and Client layers, built to scale to future areas such as Customer Support (29% of inbound volume in audited weeks).</li>
+                    <li data-i18n="c2.s4"><strong>Tiered cost checks:</strong> Runs lightweight validations first before triggering multi-judge release runs under the 15% cap.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">5-Step System Architecture</h4>
+                  <ol class="space-y-2 list-decimal pl-4">
+                    <li data-i18n="c2.a1"><strong>Feedback-to-defect clustering:</strong> Groups Sales and Marketing transcript annotations into coded defect tickets.</li>
+                    <li data-i18n="c2.a2"><strong>Versioned knowledge base:</strong> Prompts, 22 modular skills, 30 reference docs, and 68 product videos under version control with named approvals.</li>
+                    <li data-i18n="c2.a3"><strong>Simulated buyer suite:</strong> Realistic buyer personas built from 17,740 anonymized historical messages.</li>
+                    <li data-i18n="c2.a4"><strong>Multi-provider LLM-as-a-Judge:</strong> Scores 22 criteria with dual-model arbitration on borderline cases and an ongoing human-calibration protocol targeting 99% confidence.</li>
+                    <li data-i18n="c2.a5"><strong>Team-wide AI standards:</strong> Single-file LLM configuration kit, role-based access tiers, and centralized encrypted secrets vault.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-muted mr-1" data-i18n="lbl.tools">Ecosystem &amp; Tools:</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c2.tools">Custom Evaluation Suite · Multi-Provider LLMs (Claude + Secondary Judge Models) · Staging Sandbox · Versioned Knowledge Base · Encrypted Secrets Vault</span>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- ================================================================
+             CASE 03: SELF-SERVICE LANDING PAGE FACTORY & MOBILE PERFORMANCE
+        ================================================================ -->
+        <article id="case-3" class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 lg:p-10 elevate-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-xs font-semibold text-accent tracking-wider">CASE 03 · WEB &amp; MOBILE CRO</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c3.scope">Multi-Vertical B2B Acquisition Ecosystem</span>
+          </div>
+
+          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink tracking-tight" data-i18n="c3.title">Self-Service Landing Page Factory &amp; Mobile Performance (CRO)</h3>
+          <p class="mt-1.5 text-xs font-mono text-muted" data-i18n="c3.role">Web Strategy, CRO &amp; MarTech Builder · Turned leadership's challenge to standardize LPs and web decks into a 0-to-1 self-service platform</p>
+
+          <!-- Executive 3-Column Summary -->
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline">
+            <div>
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.challenge">Challenge</h4>
+              <p class="text-sm text-secondary leading-relaxed" data-i18n="c3.challenge">Leadership needed a scalable way to standardize landing pages and interactive sales decks across distinct B2B verticals without engineering queues, analytics/privacy gaps, or slow mobile loads on legacy WordPress infrastructure (1,385+ posts).</p>
+            </div>
+            <div class="md:border-l md:border-hairline md:pl-4">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.solution">Solution</h4>
+              <p class="text-sm text-secondary leading-relaxed" data-i18n="c3.solution">Conceived and built a self-service Landing Page Factory with locked brand, privacy consent (Brazil LGPD), form schema, and GA4 tracking guardrails, enabling vertical analysts to edit copy via AI and ship approved pages in ~6 minutes.</p>
+            </div>
+            <div class="md:border-l md:border-hairline md:pl-4">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-positive mb-1.5" data-i18n="lbl.impact">Impact</h4>
+              <p class="text-sm text-ink leading-relaxed" data-i18n="c3.impact">Shipped <strong>19 segment-specific LPs</strong> (5-day median to full sign-off), cut mobile first-screen load times by <strong>64%</strong> on web sales decks (3.3s → 1.2s; lab PageSpeed 68 to 73 → 86 to 96), engineered new LPs at <strong>89 to 95 mobile PageSpeed</strong> (new site preview at 98; 100/100 accessibility), and drove <strong>34.8%</strong> webinar and <strong>11.9%</strong> B2B demand-gen conversion rates.</p>
+            </div>
+          </div>
+
+          <!-- Visual Data Module: 2-Panel Asset-Separated Comparison -->
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Panel A: Performance Benchmarks -->
+            <div class="lg:col-span-7 p-5 rounded-xl bg-canvas border border-hairline space-y-4">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted" data-i18n="c3.pATitle">Panel A · Performance Benchmarks (Separated by Asset)</h4>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3.5 rounded-lg bg-surface border border-hairline">
+                  <div class="font-mono text-[10px] uppercase text-muted" data-i18n="c3.a1Tag">Web Sales Decks</div>
+                  <div class="font-mono text-lg font-semibold text-positive tabular-nums mt-1">3.3s → 1.2s (-64%)</div>
+                  <div class="text-secondary mt-0.5" data-i18n="c3.a1Sub">First-screen load · Lighthouse 68 to 73 → 86 to 96</div>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-surface border border-hairline">
+                  <div class="font-mono text-[10px] uppercase text-muted" data-i18n="c3.a2Tag">New Segmented LPs</div>
+                  <div class="font-mono text-lg font-semibold text-accent tabular-nums mt-1" data-i18n="c3.a2Val">89 to 95 PageSpeed</div>
+                  <div class="text-secondary mt-0.5" data-i18n="c3.a2Sub">100/100 accessibility · Site preview at 98</div>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-surface border border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-medium text-ink" data-i18n="c3.velLabel">Delivery Velocity (Oct to Dec)</span>
+                <span class="font-mono font-semibold text-ink tabular-nums" data-i18n="c3.velVal">19 LPs live · 5-day median · ~6 min CI/CD deploy</span>
+              </div>
+              <p class="text-[11px] text-muted" data-i18n="c3.velNote">First live versions frequently shipped same day; scores reflect Google Lighthouse mobile lab measurements.</p>
+            </div>
+
+            <!-- Panel B: Digital Offer Conversion -->
+            <div class="lg:col-span-5 p-5 rounded-xl bg-canvas border border-hairline flex flex-col justify-between space-y-4">
+              <div>
+                <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-3" data-i18n="c3.pBTitle">Panel B · Digital Offer Conversion</h4>
+                <div class="space-y-3">
+                  <div class="p-4 rounded-lg bg-surface border border-hairline flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-sm font-medium text-ink" data-i18n="c3.o1">Webinar Capture</div>
+                      <div class="font-mono text-[11px] text-muted mt-0.5 tabular-nums" data-i18n="c3.o1s">192 / 551 GA4 visits</div>
+                    </div>
+                    <span class="font-mono text-2xl font-semibold text-positive tabular-nums">34.8%</span>
+                  </div>
+
+                  <div class="p-4 rounded-lg bg-surface border border-hairline flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-sm font-medium text-ink" data-i18n="c3.o2">B2B Tax Reform Demand Gen</div>
+                      <div class="font-mono text-[11px] text-muted mt-0.5 tabular-nums" data-i18n="c3.o2s">72 / 604 GA4 visits</div>
+                    </div>
+                    <span class="font-mono text-2xl font-semibold text-accent tabular-nums">11.9%</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[11px] text-muted" data-i18n="c3.oNote">GA4 visits vs. verified central database leads, separated cleanly by offer intent.</p>
+            </div>
+          </div>
+
+          <!-- Expandable Deep-Dive (<details>) -->
+          <details class="case-details mt-6 pt-5 border-t border-hairline">
+            <summary class="no-print min-h-[44px] flex items-center justify-between gap-3 text-sm font-medium text-accent hover:text-accentHover cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md">
+              <span data-i18n="cases.toggleDetails">Architecture, Strategy &amp; Governance</span>
+              <svg class="details-chevron w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+
+            <div class="pt-5 space-y-6 text-sm text-secondary leading-relaxed">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.strategy">Strategy &amp; Key Decisions</h4>
+                  <ul class="space-y-2 list-disc pl-4">
+                    <li data-i18n="c3.s1"><strong>Creative freedom inside locked guardrails:</strong> Decoupled copy from layout while enforcing brand systems, exact LGPD consent text logging, unified form catalog, and automatic GA4 tagging.</li>
+                    <li data-i18n="c3.s2"><strong>Dynamic ad-to-page message match:</strong> Adapts page headlines automatically to the exact paid ad promise clicked.</li>
+                    <li data-i18n="c3.s3"><strong>Performance as a release gate:</strong> Mobile PageSpeed checks and automated QA embedded as mandatory publishing criteria.</li>
+                    <li data-i18n="c3.s4"><strong>Offer-level CRO diagnostics:</strong> Separates high-converting magnets from underperforming offers to guide targeting and value-proposition iteration.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">4-Step System Architecture</h4>
+                  <ol class="space-y-2 list-decimal pl-4">
+                    <li data-i18n="c3.a1"><strong>AI-assisted authoring:</strong> Vertical analysts edit copy via AI or internal panel, strictly scoped to their assigned brands.</li>
+                    <li data-i18n="c3.a2"><strong>Automated QA &amp; signed admin approval:</strong> Validates brand rules, form schemas, tracking tags, and mobile speed prior to sign-off.</li>
+                    <li data-i18n="c3.a3"><strong>Zero-friction CI/CD publishing:</strong> Deploys automatically in ~6 minutes with mandatory redirect governance so retired URLs never break.</li>
+                    <li data-i18n="c3.a4"><strong>Fail-safe lead capture:</strong> Writes first to a central database (single source of truth) before routing to CRM automations, backed by a retry dashboard ensuring zero lost leads.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-muted mr-1" data-i18n="lbl.tools">Ecosystem &amp; Tools:</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c3.tools">Next.js / React (SSR) · Supabase · Automated Cloud CI/CD · GA4 · Google Search Console · PageSpeed Insights · CRM Automation Integrations</span>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- ================================================================
+             CASE 04: AI-NATIVE MARKETING OS & PAID MEDIA OPERATIONS
+        ================================================================ -->
+        <article id="case-4" class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 lg:p-10 elevate-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono text-xs font-semibold text-accent tracking-wider">CASE 04 · MARKETING OS &amp; PAID MEDIA OPS</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c4.scope">Cross-Functional Workflow, Paid Media Governance &amp; Intake Operations</span>
+          </div>
+
+          <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink tracking-tight" data-i18n="c4.title">AI-Native Marketing OS &amp; Paid Media Operations</h3>
+          <p class="mt-1.5 text-xs font-mono text-muted" data-i18n="c4.role">Marketing Operations &amp; MarTech Builder · Translated raw vision for centralized ops and ad management into an MCP-powered platform and external API stack</p>
+
+          <!-- Executive 3-Column Summary -->
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline">
+            <div>
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.challenge">Challenge</h4>
+              <p class="text-sm text-secondary leading-relaxed" data-i18n="c4.challenge">Stakeholder requests, creative execution, paid ad accounts, and revenue results lived in disconnected tools, hiding operational bottlenecks, preventing cross-account benchmarking, and keeping AI outside daily execution.</p>
+            </div>
+            <div class="md:border-l md:border-hairline md:pl-4">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.solution">Solution</h4>
+              <p class="text-sm text-secondary leading-relaxed" data-i18n="c4.solution">Built a unified internal Marketing OS operable via web UI or conversational AI (400+ MCP actions) under role-based permissions, integrating Meta and Google Ads APIs with human-in-the-loop budget governance and cycle-time telemetry.</p>
+            </div>
+            <div class="md:border-l md:border-hairline md:pl-4">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-positive mb-1.5" data-i18n="lbl.impact">Impact</h4>
+              <p class="text-sm text-ink leading-relaxed" data-i18n="c4.impact">Centralizing execution lifted quarterly throughput by <strong>63%</strong> (399 → 651 deliveries across 1,094 completed items), cut median turnaround by <strong>43%</strong> (3.9 → 2.2 business days), reduced external wait from <strong>21% to 14%</strong>, and proved <strong>53%</strong> of cycle time was queue wait, driving the newly launched AI-assisted Request Portal.</p>
+            </div>
+          </div>
+
+          <!-- Visual Data Module: KPI Row + Horizontal Stacked Cycle-Time Bar -->
+          <div class="mt-6 space-y-5">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-3.5 rounded-xl bg-positiveSoft border border-positive/20">
+                <div class="font-mono text-xl font-semibold text-positive tabular-nums">+63%</div>
+                <div class="text-xs font-medium text-ink mt-1" data-i18n="c4.k1m">Q3 → Q4 Output</div>
+                <div class="text-[11px] text-secondary mt-0.5 tabular-nums" data-i18n="c4.k1c">399 → 651 (1,094 total)</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
+                <div class="font-mono text-xl font-semibold text-positive tabular-nums">-43%</div>
+                <div class="text-xs font-medium text-ink mt-1" data-i18n="c4.k2m">Median Turnaround</div>
+                <div class="text-[11px] text-secondary mt-0.5 tabular-nums" data-i18n="c4.k2c">3.9 → 2.2 business days</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
+                <div class="font-mono text-xl font-semibold text-ink tabular-nums">21% → 14%</div>
+                <div class="text-xs font-medium text-ink mt-1" data-i18n="c4.k3m">External Wait Share</div>
+                <div class="text-[11px] text-secondary mt-0.5" data-i18n="c4.k3c">Blocked on third-party reviews</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
+                <div class="font-mono text-xl font-semibold text-accent tabular-nums">400+ MCP</div>
+                <div class="text-xs font-medium text-ink mt-1" data-i18n="c4.k4m">90 Meta Campaigns</div>
+                <div class="text-[11px] text-secondary mt-0.5" data-i18n="c4.k4c">5 accounts + offline conv sync</div>
+              </div>
+            </div>
+
+            <!-- Horizontal Stacked Cycle-Time Telemetry Bar -->
+            <div class="p-5 rounded-xl bg-canvas border border-hairline">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted" data-i18n="c4.vizTitle">Cycle-Time Telemetry (1,050 time-measured deliveries)</h4>
+              </div>
+              <div class="flex h-10 rounded-lg overflow-hidden border border-hairline font-mono text-xs font-semibold" role="img" aria-label="Cycle time breakdown: 53% Queue Wait, 29% Active Production, 18% External Wait">
+                <div class="bg-amber text-white flex items-center justify-center px-2 truncate" style="width: 53%">
+                  <span data-i18n="c4.seg1">53% Queue Wait</span>
+                </div>
+                <div class="bg-accent text-white flex items-center justify-center px-2 truncate" style="width: 29%">
+                  <span data-i18n="c4.seg2">29% Production</span>
+                </div>
+                <div class="bg-secondary text-white flex items-center justify-center px-2 truncate" style="width: 18%">
+                  <span data-i18n="c4.seg3">18% Wait</span>
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-secondary leading-relaxed" data-i18n="c4.vizNote">
+                Diagnostic driver: uncovering 53% queue wait proved upstream prioritization, not faster creative output, was the next lever, directly motivating the newly launched AI-assisted Request Portal.
+              </p>
+            </div>
+          </div>
+
+          <!-- Expandable Deep-Dive (<details>) -->
+          <details class="case-details mt-6 pt-5 border-t border-hairline">
+            <summary class="no-print min-h-[44px] flex items-center justify-between gap-3 text-sm font-medium text-accent hover:text-accentHover cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md">
+              <span data-i18n="cases.toggleDetails">Architecture, Strategy &amp; Governance</span>
+              <svg class="details-chevron w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+
+            <div class="pt-5 space-y-6 text-sm text-secondary leading-relaxed">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.strategy">Strategy &amp; Key Decisions</h4>
+                  <ul class="space-y-2 list-disc pl-4">
+                    <li data-i18n="c4.s1"><strong>Single operational backbone:</strong> Unified tasks, messaging, ad monitoring, AI agents, and content pipelines on one database and permissions model.</li>
+                    <li data-i18n="c4.s2"><strong>AI with the user's badge:</strong> 400+ MCP actions strictly inherit each user's UI permissions.</li>
+                    <li data-i18n="c4.s3"><strong>Telemetry-driven intake redesign:</strong> Proved upstream prioritization was the next lever after Q3→Q4 gains, motivating the newly launched AI-assisted Request Portal.</li>
+                    <li data-i18n="c4.s4"><strong>Human-in-the-loop paid media:</strong> AI monitors hourly spend caps and proposes optimizations with rationale, expected impact, and rollback steps, while all new ads launch paused and only admins can activate spend or raise budgets.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">4-Step System Architecture</h4>
+                  <ol class="space-y-2 list-decimal pl-4">
+                    <li data-i18n="c4.a1"><strong>Execution &amp; accountability cards:</strong> Track owners, deadlines (with mandatory justification for reschedules), asset approvals, and cycle-time splits.</li>
+                    <li data-i18n="c4.a2"><strong>Newly launched AI-assisted Request Portal:</strong> Interviews stakeholders to build structured briefs and routes them for manager approval prior to triage.</li>
+                    <li data-i18n="c4.a3"><strong>Paid media &amp; agency oversight:</strong> Atomic campaign codes link creative, LP, AI conversation, and contract, logging every account edit (including external agency changes) and syncing Google and Meta offline conversions.</li>
+                    <li data-i18n="c4.a4"><strong>3-layer security enforcement:</strong> MCP gatekeeping, server-side validation, and database row-level access rules.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-muted mr-1" data-i18n="lbl.tools">Ecosystem &amp; Tools:</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c4.tools">React / TanStack Start · Model Context Protocol (MCP) · Supabase · Meta &amp; Google Ads APIs · Social &amp; WhatsApp Integrations · CRM Bidirectional Sync</span>
+              </div>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AI LAB SPOTLIGHT -->
+    <section id="spotlight" class="py-12 sm:py-16 border-t border-hairline">
+      <div class="max-w-2xl mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-accent font-semibold" data-i18n="lab.eyebrow">AI LAB SPOTLIGHT</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink tracking-tight mt-1.5" data-i18n="lab.title">AI Lab Spotlight: Automated Audio &amp; Video Pipelines</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Card 1: Daily Market Briefing -->
+        <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-7 elevate-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-semibold text-accent" data-i18n="lab.c1Tag">AUDIO PIPELINE</span>
+              <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-positiveSoft text-positive tabular-nums">60 / 60</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink" data-i18n="lab.c1Title">Daily Market Briefing Pipeline</h3>
+            <p class="mt-3 text-sm text-secondary leading-relaxed" data-i18n="lab.c1Desc">
+              Overnight automated workflow (source aggregation → scripting → authorized cloned executive voice → audio QA &amp; soundtrack → scheduled distribution) generating at 7:00 PM and delivering by 7:20 AM. Shipped <strong>60 / 60 consecutive business days</strong> with zero missed releases.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: AI-Assisted Video Editing -->
+        <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-7 elevate-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-semibold text-accent" data-i18n="lab.c2Tag">VIDEO PIPELINE</span>
+              <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-positiveSoft text-positive tabular-nums" data-i18n="lab.c2Badge">-50% stops</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink" data-i18n="lab.c2Title">AI-Assisted Video Editing Pipeline</h3>
+            <p class="mt-3 text-sm text-secondary leading-relaxed" data-i18n="lab.c2Desc">
+              Standardized raw-to-final testimonial production (automated cutting, color, motion graphics, brand-compliant captions) organized around three fixed batch checkpoints (cut plan, full preview, final delivery), cutting approval stops from <strong>6 → 3</strong> and compression passes from <strong>up to 6 → 2</strong>, paired with disciplined portfolio hygiene (reusable templates, cleanly sunsetting underperforming formats without losing core infrastructure).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 p-4 rounded-xl bg-surface border border-hairline flex flex-wrap items-center gap-2">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-muted mr-1" data-i18n="lbl.tools">Ecosystem &amp; Tools:</span>
+        <span class="font-mono text-[11px] text-secondary">Claude · ElevenLabs · HyperFrames · ffmpeg · Transistor · Spotify &amp; WhatsApp Automation</span>
+      </div>
+    </section>
+
+    <!-- SECTION 4: OPERATING PRINCIPLES -->
+    <section id="principles" class="py-12 sm:py-16 border-t border-hairline">
+      <div class="max-w-2xl mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-accent font-semibold" data-i18n="prin.eyebrow">OPERATING PRINCIPLES</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink tracking-tight mt-1.5" data-i18n="prin.title">How I Build &amp; Govern Systems</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="bg-surface border border-hairline rounded-2xl p-6 elevate-card">
+          <span class="font-mono text-xs font-semibold text-accent">01</span>
+          <h3 class="font-semibold text-base text-ink mt-2 mb-2" data-i18n="prin.p1Title">Revenue Ledger Over Vanity Metrics</h3>
+          <p class="text-sm text-secondary leading-relaxed" data-i18n="prin.p1Desc">
+            Attribution aligns strictly with Sales' master contract ledger rather than isolated ad-platform counts or unverified marketing estimates.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-2xl p-6 elevate-card">
+          <span class="font-mono text-xs font-semibold text-accent">02</span>
+          <h3 class="font-semibold text-base text-ink mt-2 mb-2" data-i18n="prin.p2Title">Guardrails Before Scale</h3>
+          <p class="text-sm text-secondary leading-relaxed" data-i18n="prin.p2Desc">
+            No AI prompt, landing page, or automated workflow reaches production without sandbox isolation, automated QA checks, and locked privacy/brand rules.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-2xl p-6 elevate-card">
+          <span class="font-mono text-xs font-semibold text-accent">03</span>
+          <h3 class="font-semibold text-base text-ink mt-2 mb-2" data-i18n="prin.p3Title">Measure Bottlenecks Before Optimizing</h3>
+          <p class="text-sm text-secondary leading-relaxed" data-i18n="prin.p3Desc">
+            Funnel audits and cycle-time telemetry reveal where leverage actually lives (585 unrouted leads, 53% queue wait, 88% unthrottled eval spend).
+          </p>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-2xl p-6 elevate-card">
+          <span class="font-mono text-xs font-semibold text-accent">04</span>
+          <h3 class="font-semibold text-base text-ink mt-2 mb-2" data-i18n="prin.p4Title">Human-in-the-Loop for Spend &amp; Risk</h3>
+          <p class="text-sm text-secondary leading-relaxed" data-i18n="prin.p4Desc">
+            AI handles 24/7 qualification, clustering, and optimization proposals. Activating ad spend, raising budgets, and publishing live AI releases remain explicit human approvals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CONTACT & FOOTER -->
+    <footer id="contact" class="py-14 sm:py-20 border-t border-hairline">
+      <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-10">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-accent font-semibold" data-i18n="contact.eyebrow">CONTACT</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink tracking-tight mt-1.5" data-i18n="contact.title">
+            Let's talk about Growth, MarTech, Marketing Ops, or AI Operations.
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-secondary leading-relaxed" data-i18n="contact.subtitle">
+            Happy to walk through architecture trade-offs, attribution design, or anonymized system demos in conversation.
+          </p>
+        </div>
+
+        <div class="no-print mt-7 flex flex-wrap items-center gap-3">
+          <button type="button" onclick="copyEmail(this)" class="copy-email-btn inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-accent hover:bg-accentHover text-white text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="copy-email-label" data-i18n="contact.copyBtn">gustavopilotti@gmail.com</span>
+          </button>
+
+          <a href="mailto:gustavopilotti@gmail.com" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-canvas hover:bg-accentSoft/60 border border-borderStrong text-ink text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-i18n="contact.sendBtn">Send Email</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/gustavopilotti" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-canvas hover:bg-accentSoft/60 border border-borderStrong text-ink text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span>LinkedIn</span>
+            <span class="font-mono text-xs text-muted" aria-hidden="true">↗</span>
+          </a>
+
+          <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-canvas hover:bg-accentSoft/60 border border-borderStrong text-secondary hover:text-ink text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-i18n="contact.pdfBtn">Save Executive PDF</span>
+          </button>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
+          <p data-i18n="contact.nda">NDA compliance: all company names, internal brand/tool identifiers, and exact revenue totals are omitted by design.</p>
+          <span class="font-mono shrink-0">© 2026 Gustavo Pilotti</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- FLOATING BACK-TO-TOP BUTTON (> 600px) -->
+  <button type="button" id="back-to-top" onclick="navigateToAnchor('top', false)" aria-label="Back to top" class="no-print fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-surface border border-borderStrong shadow-md text-ink hover:border-accent hover:text-accent flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" role="status" aria-live="polite" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-message" class="px-4 py-2.5 rounded-lg bg-ink text-white text-xs sm:text-sm font-medium shadow-lg whitespace-nowrap">
+      Copied gustavopilotti@gmail.com
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: DETERMINISTIC ANCHOR NAV, RAF SCROLL-SPY, BILINGUAL I18N, DETAILS SYNC -->
+  <script>
+    const EMAIL_ADDRESS = 'gustavopilotti@gmail.com';
+    const NAV_SECTION_IDS = ['system', 'cases', 'spotlight', 'principles', 'contact'];
+
+    let currentLang = 'en';
+    let spyLockUntil = 0;
+    let lockedScrollY = 0;
+    let isDrawerOpen = false;
+    let prePrintStates = null;
+    let toastTimer = null;
+
+    /* BILINGUAL DICTIONARY (ZERO EM-DASHES OR EN-DASHES) */
+    const I18N = {
+      en: {
+        docTitle: 'Gustavo Pilotti · Growth, MarTech & AI Operations Builder',
+        ariaOpenMenu: 'Open navigation menu',
+        ariaCloseMenu: 'Close navigation menu',
+        ariaBackToTop: 'Back to top',
+
+        'nav.system': 'System',
+        'nav.cases': 'Case Studies',
+        'nav.lab': 'AI Lab',
+        'nav.principles': 'Principles',
+        'nav.contact': 'Contact',
+        'nav.menuTitle': 'Navigation',
+        'quick.c1': '01 Acquisition',
+        'quick.c2': '02 AI Governance',
+        'quick.c3': '03 LP Factory',
+        'quick.c4': '04 Marketing OS',
+
+        'hero.badge': 'Growth, MarTech & AI Operations Builder',
+        'hero.title': 'I turn complex marketing problems into production AI and MarTech systems that drive B2B revenue.',
+        'hero.bio': 'Working directly with Marketing Leadership on priorities and business goals, I take open strategic challenges and own everything from 0-to-1 architecture and external API integrations to production rollout. Over the past year across a multi-vertical B2B SaaS operation, I built and shipped a connected stack covering 24/7 conversational AI acquisition, production AI quality gates, a self-service landing page factory, and an MCP-powered Marketing OS.',
+        'hero.ctaCases': 'Explore Case Studies',
+        'hero.ctaPdf': 'Save Executive PDF',
+        'hero.emailLabel': 'gustavopilotti@gmail.com',
+
+        'kpi.k1Title': 'New B2B customers originated',
+        'kpi.k1Sub': '~1 in 7 annual closed-won deals',
+        'kpi.k2Title': 'Median AI first response',
+        'kpi.k2Sub': '94.7% Sales CRM handoff rate',
+        'kpi.k3Val': '89 to 98',
+        'kpi.k3Title': 'Mobile PageSpeed (LPs & site)',
+        'kpi.k3Sub': '19 vertical LPs · 64% faster decks',
+        'kpi.k4Title': 'Quarterly marketing output',
+        'kpi.k4Sub': '43% faster cycle (3.9 → 2.2 days)',
+
+        'sys.eyebrow': 'SYSTEM ARCHITECTURE',
+        'sys.title': 'The Connected Growth System',
+        'sys.subtitle': 'Four production systems built to work as one closed loop, from ad click and AI qualification to quality governance and operational telemetry. Click any module to jump directly to its case study.',
+        'sys.n1Title': 'Conversational Acquisition',
+        'sys.n1Desc': 'WhatsApp AI → CRM → Revenue Ledger',
+        'sys.n1Metric': '14.5% new customers · 14s response',
+        'sys.n2Title': 'AI Quality Gate',
+        'sys.n2Desc': 'Personas → 22-Criteria Judges → Release Gate',
+        'sys.n2Metric': '40% → 72% pass rate · 15% cost cap',
+        'sys.n3Title': 'Self-Service LP Factory',
+        'sys.n3Desc': 'AI Copy → QA Gate → 6-min Deploy',
+        'sys.n3Metric': '19 LPs · 89 to 95 PageSpeed',
+        'sys.n4Title': 'AI-Native Marketing OS',
+        'sys.n4Desc': '400+ MCP Actions → Ads APIs → Telemetry',
+        'sys.n4Metric': '+63% output · 400+ MCP actions',
+
+        'cases.eyebrow': 'FLAGSHIP CASE STUDIES',
+        'cases.title': 'Four Production Systems Built 0-to-1',
+        'cases.expandAll': 'Expand all architecture details',
+        'cases.collapseAll': 'Collapse all architecture details',
+        'cases.toggleDetails': 'Architecture, Strategy & Governance',
+
+        'lbl.challenge': 'Challenge',
+        'lbl.solution': 'Solution',
+        'lbl.impact': 'Impact',
+        'lbl.strategy': 'Strategy & Key Decisions',
+        'lbl.arch': 'System Architecture',
+        'lbl.tools': 'Ecosystem & Tools:',
+
+        // Case 01
+        'c1.scope': 'Multi-Vertical B2B SaaS · WhatsApp, CRM, Paid Media',
+        'c1.title': 'Conversational AI Acquisition & Full-Funnel Attribution',
+        'c1.role': 'MarTech & AI Operations Builder · 0-to-1 architecture, external integrations, and production ownership',
+        'c1.challenge': 'High-intent B2B leads arriving outside business hours (29% after hours, 9% weekends) went cold before manual follow-up, while an end-to-end funnel audit uncovered 585 qualified conversations that never became CRM deals.',
+        'c1.solution': 'Conceived and built the operational routing, classification, and enrichment engine, configuring end-to-end integrations across WhatsApp Business, a 24/7 conversational AI agent, CRM round-robin routing, strict SLA alerts, and conversion-signal auditing.',
+        'c1.impact': 'Originated <strong>14.5% of all new B2B customers</strong> (~1 in 7) and <strong>13.9% of new first-year contract revenue</strong> (13.3% of new MRR), with a <strong>14-second</strong> median first response, <strong>94.7%</strong> Sales handoff reliability, and <strong>~425 estimated hours</strong> of SDR capacity returned.',
+        'c1.k1m': 'New Customers',
+        'c1.k1c': '~1 in 7 annual deals',
+        'c1.k2m': 'First-Year Revenue',
+        'c1.k2c': '13.3% of new MRR',
+        'c1.k3m': 'Median Response',
+        'c1.k3c': '90% within 39 seconds',
+        'c1.k4m': 'Sales Handoff',
+        'c1.k4c': '4-week rolling (>90% Nov)',
+        'c1.k5m': 'SDR Time Saved',
+        'c1.k5c': '2,125 leads at ~12m/lead',
+        'c1.funnelTitle': 'Closed-Loop Attribution Flow',
+        'c1.f1': 'Tracked Entry',
+        'c1.f1s': 'Ads, LPs, QR codes',
+        'c1.f2': '24/7 AI Qualification',
+        'c1.f2s': '14s median reply',
+        'c1.f3': 'OS Classification',
+        'c1.f3s': 'Lead vs. support/spam',
+        'c1.f4': 'CRM + 4h/24h SLA',
+        'c1.f4s': '94.7% handoff rate',
+        'c1.f5': '15-min Revenue Sync',
+        'c1.f5s': 'Weekly Pulse Report',
+        'c1.s1': '<strong>Handoff as a tracked funnel stage:</strong> Every qualified lead requires context, owner, and deadline, or surfaces explicitly as weekly leakage.',
+        'c1.s2': '<strong>Single source of truth with Sales:</strong> Aligned attribution strictly with Sales\' master contract ledger rather than marketing-only counts.',
+        'c1.s3': '<strong>Visit-to-contract tracking:</strong> Configured tracked short links connecting campaign clicks directly to WhatsApp conversations and CRM outcomes.',
+        'c1.s4': '<strong>Conversion-signal governance:</strong> Audited outbound Meta CAPI and Google Ads events and specified pre-classification gating rules to block spam and disqualified traffic from distorting automated bidding.',
+        'c1.a1': '<strong>Tracked entry links:</strong> Ads, LPs, and QR codes capture campaign and visit origin.',
+        'c1.a2': '<strong>24/7 AI qualification:</strong> Official WhatsApp agent diagnoses buyer pain points and company profile immediately.',
+        'c1.a3': '<strong>Internal Marketing OS classification:</strong> Separates genuine market leads from support, recruitment, and spam while enriching company profiles.',
+        'c1.a4': '<strong>Automated Bitrix24 CRM handoff &amp; SLAs:</strong> Round-robin executive routing requiring mandatory fields (name, company, intent), sending undefined leads to triage and firing SLA alerts at 4 business hours (rep) and 24 business hours (vertical manager).',
+        'c1.a5': '<strong>Closed-loop reporting:</strong> 15-minute pipeline and contract return sync powering weekly executive reporting (Pulse Report).',
+        'c1.tools': 'WhatsApp Business · Conversational AI Platform · Custom Marketing OS · CRM Sync Middleware · Bitrix24 · Meta CAPI & Google Ads Offline Conversions',
+
+        // Case 02
+        'c2.scope': 'Customer-Facing Conversational AI & Team-Wide LLM Standards',
+        'c2.title': 'Production AI Governance & Evaluation Framework',
+        'c2.role': 'AI Operations Builder · 0-to-1 evaluation suite design, multi-model orchestration, and governance protocol',
+        'c2.challenge': 'Iterating on a live B2B sales agent relied on subjective perception with high silent regression risk, legacy prompts hit character limits with conflicting rules, and unthrottled testing plus unstructured LLM habits drove runaway AI spend (75% of team token spend went to re-reading long threads).',
+        'c2.solution': 'Designed and built an isolated staging evaluation and release-gating suite powered by buyer personas from 17,740 anonymized messages, multi-provider LLM-as-a-Judge scoring across 22 criteria, tiered cost ceilings, and a 57-item modular agent protocol.',
+        'c2.impact': 'Lifted staging benchmark pass rates from <strong>40% to 72%</strong> overall (+32 pp), <strong>12% to 95%</strong> on brand voice adherence (+83 pp), and <strong>31% to 69%</strong> on commercial quality (+38 pp), while instituting a hard <strong>15% testing budget ceiling</strong> after diagnosing <strong>88%</strong> unthrottled eval overhead.',
+        'c2.vizTitle': 'Staging Benchmark: Legacy vs. v2 Architecture',
+        'c2.leg': 'Legacy',
+        'c2.b1': 'Overall Pass Rate (22 Criteria)',
+        'c2.b2': 'Brand Voice Adherence',
+        'c2.b3': 'Commercial Quality',
+        'c2.costTag': 'COST GOVERNANCE',
+        'c2.costDesc': 'Diagnosed 88% unthrottled testing overhead in monthly AI spend. Instituted tiered pre-checks plus a hard 15% production ceiling with pre-run cost estimation before every eval cycle.',
+        'c2.note': 'Methodological note: Controlled staging simulator metrics validating release readiness prior to live traffic exposure, independent of full-year historical sales attribution.',
+        'c2.s1': '<strong>Zero-regression automated release gate:</strong> Blocks any candidate underperforming live production and always requires named human approval before publication.',
+        'c2.s2': '<strong>Staging-first sandbox isolation:</strong> Never tests prompt or knowledge updates on live prospects.',
+        'c2.s3': '<strong>3-layer modular 57-item protocol:</strong> Separates Role, Industry Vertical, and Client layers, built to scale to future areas such as Customer Support (29% of inbound volume in audited weeks).',
+        'c2.s4': '<strong>Tiered cost checks:</strong> Runs lightweight validations first before triggering multi-judge release runs under the 15% cap.',
+        'c2.a1': '<strong>Feedback-to-defect clustering:</strong> Groups Sales and Marketing transcript annotations into coded defect tickets.',
+        'c2.a2': '<strong>Versioned knowledge base:</strong> Prompts, 22 modular skills, 30 reference docs, and 68 product videos under version control with named approvals.',
+        'c2.a3': '<strong>Simulated buyer suite:</strong> Realistic buyer personas built from 17,740 anonymized historical messages.',
+        'c2.a4': '<strong>Multi-provider LLM-as-a-Judge:</strong> Scores 22 criteria with dual-model arbitration on borderline cases and an ongoing human-calibration protocol targeting 99% confidence.',
+        'c2.a5': '<strong>Team-wide AI standards:</strong> Single-file LLM configuration kit, role-based access tiers, and centralized encrypted secrets vault.',
+        'c2.tools': 'Custom Evaluation Suite · Multi-Provider LLMs (Claude + Secondary Judge Models) · Staging Sandbox · Versioned Knowledge Base · Encrypted Secrets Vault',
+
+        // Case 03
+        'c3.scope': 'Multi-Vertical B2B Acquisition Ecosystem',
+        'c3.title': 'Self-Service Landing Page Factory & Mobile Performance (CRO)',
+        'c3.role': 'Web Strategy, CRO & MarTech Builder · Turned leadership\'s challenge to standardize LPs and web decks into a 0-to-1 self-service platform',
+        'c3.challenge': 'Leadership needed a scalable way to standardize landing pages and interactive sales decks across distinct B2B verticals without engineering queues, analytics/privacy gaps, or slow mobile loads on legacy WordPress infrastructure (1,385+ posts).',
+        'c3.solution': 'Conceived and built a self-service Landing Page Factory with locked brand, privacy consent (Brazil LGPD), form schema, and GA4 tracking guardrails, enabling vertical analysts to edit copy via AI and ship approved pages in ~6 minutes.',
+        'c3.impact': 'Shipped <strong>19 segment-specific LPs</strong> (5-day median to full sign-off), cut mobile first-screen load times by <strong>64%</strong> on web sales decks (3.3s → 1.2s; lab PageSpeed 68 to 73 → 86 to 96), engineered new LPs at <strong>89 to 95 mobile PageSpeed</strong> (new site preview at 98; 100/100 accessibility), and drove <strong>34.8%</strong> webinar and <strong>11.9%</strong> B2B demand-gen conversion rates.',
+        'c3.pATitle': 'Panel A · Performance Benchmarks (Separated by Asset)',
+        'c3.a1Tag': 'Web Sales Decks',
+        'c3.a1Sub': 'First-screen load · Lighthouse 68 to 73 → 86 to 96',
+        'c3.a2Tag': 'New Segmented LPs',
+        'c3.a2Val': '89 to 95 PageSpeed',
+        'c3.a2Sub': '100/100 accessibility · Site preview at 98',
+        'c3.velLabel': 'Delivery Velocity (Oct to Dec)',
+        'c3.velVal': '19 LPs live · 5-day median · ~6 min CI/CD deploy',
+        'c3.velNote': 'First live versions frequently shipped same day; scores reflect Google Lighthouse mobile lab measurements.',
+        'c3.pBTitle': 'Panel B · Digital Offer Conversion',
+        'c3.o1': 'Webinar Capture',
+        'c3.o1s': '192 / 551 GA4 visits',
+        'c3.o2': 'B2B Tax Reform Demand Gen',
+        'c3.o2s': '72 / 604 GA4 visits',
+        'c3.oNote': 'GA4 visits vs. verified central database leads, separated cleanly by offer intent.',
+        'c3.s1': '<strong>Creative freedom inside locked guardrails:</strong> Decoupled copy from layout while enforcing brand systems, exact LGPD consent text logging, unified form catalog, and automatic GA4 tagging.',
+        'c3.s2': '<strong>Dynamic ad-to-page message match:</strong> Adapts page headlines automatically to the exact paid ad promise clicked.',
+        'c3.s3': '<strong>Performance as a release gate:</strong> Mobile PageSpeed checks and automated QA embedded as mandatory publishing criteria.',
+        'c3.s4': '<strong>Offer-level CRO diagnostics:</strong> Separates high-converting magnets from underperforming offers to guide targeting and value-proposition iteration.',
+        'c3.a1': '<strong>AI-assisted authoring:</strong> Vertical analysts edit copy via AI or internal panel, strictly scoped to their assigned brands.',
+        'c3.a2': '<strong>Automated QA &amp; signed admin approval:</strong> Validates brand rules, form schemas, tracking tags, and mobile speed prior to sign-off.',
+        'c3.a3': '<strong>Zero-friction CI/CD publishing:</strong> Deploys automatically in ~6 minutes with mandatory redirect governance so retired URLs never break.',
+        'c3.a4': '<strong>Fail-safe lead capture:</strong> Writes first to a central database (single source of truth) before routing to CRM automations, backed by a retry dashboard ensuring zero lost leads.',
+        'c3.tools': 'Next.js / React (SSR) · Supabase · Automated Cloud CI/CD · GA4 · Google Search Console · PageSpeed Insights · CRM Automation Integrations',
+
+        // Case 04
+        'c4.scope': 'Cross-Functional Workflow, Paid Media Governance & Intake Operations',
+        'c4.title': 'AI-Native Marketing OS & Paid Media Operations',
+        'c4.role': 'Marketing Operations & MarTech Builder · Translated raw vision for centralized ops and ad management into an MCP-powered platform and external API stack',
+        'c4.challenge': 'Stakeholder requests, creative execution, paid ad accounts, and revenue results lived in disconnected tools, hiding operational bottlenecks, preventing cross-account benchmarking, and keeping AI outside daily execution.',
+        'c4.solution': 'Built a unified internal Marketing OS operable via web UI or conversational AI (400+ MCP actions) under role-based permissions, integrating Meta and Google Ads APIs with human-in-the-loop budget governance and cycle-time telemetry.',
+        'c4.impact': 'Centralizing execution lifted quarterly throughput by <strong>63%</strong> (399 → 651 deliveries across 1,094 completed items), cut median turnaround by <strong>43%</strong> (3.9 → 2.2 business days), reduced external wait from <strong>21% to 14%</strong>, and proved <strong>53%</strong> of cycle time was queue wait, driving the newly launched AI-assisted Request Portal.',
+        'c4.k1m': 'Q3 → Q4 Output',
+        'c4.k1c': '399 → 651 (1,094 total)',
+        'c4.k2m': 'Median Turnaround',
+        'c4.k2c': '3.9 → 2.2 business days',
+        'c4.k3m': 'External Wait Share',
+        'c4.k3c': 'Blocked on third-party reviews',
+        'c4.k4m': '90 Meta Campaigns',
+        'c4.k4c': '5 accounts + offline conv sync',
+        'c4.vizTitle': 'Cycle-Time Telemetry (1,050 time-measured deliveries)',
+        'c4.seg1': '53% Queue Wait',
+        'c4.seg2': '29% Production',
+        'c4.seg3': '18% Wait',
+        'c4.vizNote': 'Diagnostic driver: uncovering 53% queue wait proved upstream prioritization, not faster creative output, was the next lever, directly motivating the newly launched AI-assisted Request Portal.',
+        'c4.s1': '<strong>Single operational backbone:</strong> Unified tasks, messaging, ad monitoring, AI agents, and content pipelines on one database and permissions model.',
+        'c4.s2': '<strong>AI with the user\'s badge:</strong> 400+ MCP actions strictly inherit each user\'s UI permissions.',
+        'c4.s3': '<strong>Telemetry-driven intake redesign:</strong> Proved upstream prioritization was the next lever after Q3→Q4 gains, motivating the newly launched AI-assisted Request Portal.',
+        'c4.s4': '<strong>Human-in-the-loop paid media:</strong> AI monitors hourly spend caps and proposes optimizations with rationale, expected impact, and rollback steps, while all new ads launch paused and only admins can activate spend or raise budgets.',
+        'c4.a1': '<strong>Execution &amp; accountability cards:</strong> Track owners, deadlines (with mandatory justification for reschedules), asset approvals, and cycle-time splits.',
+        'c4.a2': '<strong>Newly launched AI-assisted Request Portal:</strong> Interviews stakeholders to build structured briefs and routes them for manager approval prior to triage.',
+        'c4.a3': '<strong>Paid media &amp; agency oversight:</strong> Atomic campaign codes link creative, LP, AI conversation, and contract, logging every account edit (including external agency changes) and syncing Google and Meta offline conversions.',
+        'c4.a4': '<strong>3-layer security enforcement:</strong> MCP gatekeeping, server-side validation, and database row-level access rules.',
+        'c4.tools': 'React / TanStack Start · Model Context Protocol (MCP) · Supabase · Meta & Google Ads APIs · Social & WhatsApp Integrations · CRM Bidirectional Sync',
+
+        // AI Lab Spotlight
+        'lab.eyebrow': 'AI LAB SPOTLIGHT',
+        'lab.title': 'AI Lab Spotlight: Automated Audio & Video Pipelines',
+        'lab.c1Tag': 'AUDIO PIPELINE',
+        'lab.c1Title': 'Daily Market Briefing Pipeline',
+        'lab.c1Desc': 'Overnight automated workflow (source aggregation → scripting → authorized cloned executive voice → audio QA &amp; soundtrack → scheduled distribution) generating at 7:00 PM and delivering by 7:20 AM. Shipped <strong>60 / 60 consecutive business days</strong> with zero missed releases.',
+        'lab.c2Tag': 'VIDEO PIPELINE',
+        'lab.c2Badge': '-50% stops',
+        'lab.c2Title': 'AI-Assisted Video Editing Pipeline',
+        'lab.c2Desc': 'Standardized raw-to-final testimonial production (automated cutting, color, motion graphics, brand-compliant captions) organized around three fixed batch checkpoints (cut plan, full preview, final delivery), cutting approval stops from <strong>6 → 3</strong> and compression passes from <strong>up to 6 → 2</strong>, paired with disciplined portfolio hygiene (reusable templates, cleanly sunsetting underperforming formats without losing core infrastructure).',
+
+        // Operating Principles
+        'prin.eyebrow': 'OPERATING PRINCIPLES',
+        'prin.title': 'How I Build & Govern Systems',
+        'prin.p1Title': 'Revenue Ledger Over Vanity Metrics',
+        'prin.p1Desc': 'Attribution aligns strictly with Sales\' master contract ledger rather than isolated ad-platform counts or unverified marketing estimates.',
+        'prin.p2Title': 'Guardrails Before Scale',
+        'prin.p2Desc': 'No AI prompt, landing page, or automated workflow reaches production without sandbox isolation, automated QA checks, and locked privacy/brand rules.',
+        'prin.p3Title': 'Measure Bottlenecks Before Optimizing',
+        'prin.p3Desc': 'Funnel audits and cycle-time telemetry reveal where leverage actually lives (585 unrouted leads, 53% queue wait, 88% unthrottled eval spend).',
+        'prin.p4Title': 'Human-in-the-Loop for Spend & Risk',
+        'prin.p4Desc': 'AI handles 24/7 qualification, clustering, and optimization proposals. Activating ad spend, raising budgets, and publishing live AI releases remain explicit human approvals.',
+
+        // Contact
+        'contact.eyebrow': 'CONTACT',
+        'contact.title': 'Let\'s talk about Growth, MarTech, Marketing Ops, or AI Operations.',
+        'contact.subtitle': 'Happy to walk through architecture trade-offs, attribution design, or anonymized system demos in conversation.',
+        'contact.copyBtn': 'gustavopilotti@gmail.com',
+        'contact.sendBtn': 'Send Email',
+        'contact.pdfBtn': 'Save Executive PDF',
+        'contact.nda': 'NDA compliance: all company names, internal brand/tool identifiers, and exact revenue totals are omitted by design.',
+
+        copiedInline: 'Copied!',
+        toastCopied: 'Copied gustavopilotti@gmail.com to clipboard',
+      },
+
+      pt: {
+        docTitle: 'Gustavo Pilotti · Growth, MarTech & AI Operations Builder',
+        ariaOpenMenu: 'Abrir menu de navegação',
+        ariaCloseMenu: 'Fechar menu de navegação',
+        ariaBackToTop: 'Voltar ao topo',
+
+        'nav.system': 'Sistema',
+        'nav.cases': 'Cases',
+        'nav.lab': 'AI Lab',
+        'nav.principles': 'Princípios',
+        'nav.contact': 'Contato',
+        'nav.menuTitle': 'Navegação',
+        'quick.c1': '01 Aquisição',
+        'quick.c2': '02 Governança IA',
+        'quick.c3': '03 LP Factory',
+        'quick.c4': '04 Marketing OS',
+
+        'hero.badge': 'Growth, MarTech & AI Operations Builder',
+        'hero.title': 'Transformo problemas complexos de marketing em sistemas de IA e MarTech que geram receita B2B.',
+        'hero.bio': 'Atuando em parceria direta com a liderança de Marketing na definição de prioridades e metas, recebo desafios estratégicos abertos e conduzo tudo da arquitetura de 0 a 1 e integrações externas via API até a operação em produção. No último ano em uma operação B2B SaaS multi-vertical, construí e coloquei no ar uma pilha conectada que vai da aquisição conversacional 24/7 com IA aos portões de qualidade em produção, fábrica própria de landing pages e um Marketing OS operado via MCP.',
+        'hero.ctaCases': 'Ver Cases',
+        'hero.ctaPdf': 'Salvar PDF Executivo',
+        'hero.emailLabel': 'gustavopilotti@gmail.com',
+
+        'kpi.k1Title': 'Novos clientes B2B originados',
+        'kpi.k1Sub': '~1 em cada 7 contratos do ano',
+        'kpi.k2Title': 'Mediana de 1ª resposta da IA',
+        'kpi.k2Sub': '94,7% de entrega ao CRM',
+        'kpi.k3Val': '89 a 98',
+        'kpi.k3Title': 'PageSpeed mobile (LPs e site)',
+        'kpi.k3Sub': '19 LPs · decks 64% mais rápidos',
+        'kpi.k4Title': 'Volume trimestral de entregas',
+        'kpi.k4Sub': 'Ciclo 43% menor (3,9 → 2,2 dias)',
+
+        'sys.eyebrow': 'ARQUITETURA DO SISTEMA',
+        'sys.title': 'O Sistema Conectado de Growth',
+        'sys.subtitle': 'Quatro sistemas em produção construídos para operar em ciclo fechado, do clique no anúncio e qualificação por IA à governança de qualidade e telemetria operacional. Clique em qualquer módulo para ir direto ao case.',
+        'sys.n1Title': 'Aquisição Conversacional',
+        'sys.n1Desc': 'IA WhatsApp → CRM → Planilha Receita',
+        'sys.n1Metric': '14,5% novos clientes · resposta em 14s',
+        'sys.n2Title': 'Portão de Qualidade IA',
+        'sys.n2Desc': 'Personas → Juízes 22 Critérios → Portão',
+        'sys.n2Metric': '40% → 72% aprovação · teto de 15%',
+        'sys.n3Title': 'Fábrica Própria de LPs',
+        'sys.n3Desc': 'Copy IA → QA → Deploy em 6 min',
+        'sys.n3Metric': '19 LPs · PageSpeed 89 a 95',
+        'sys.n4Title': 'Marketing OS Nativo em IA',
+        'sys.n4Desc': '400+ Ações MCP → APIs Ads → Telemetria',
+        'sys.n4Metric': '+63% entregas · 400+ ações MCP',
+
+        'cases.eyebrow': 'ESTUDOS DE CASO PRINCIPAIS',
+        'cases.title': 'Quatro Sistemas em Produção Construídos de 0 a 1',
+        'cases.expandAll': 'Expandir todos os detalhes técnicos',
+        'cases.collapseAll': 'Recolher todos os detalhes técnicos',
+        'cases.toggleDetails': 'Arquitetura, Estratégia e Governança',
+
+        'lbl.challenge': 'Desafio',
+        'lbl.solution': 'Solução',
+        'lbl.impact': 'Impacto',
+        'lbl.strategy': 'Estratégia e Decisões',
+        'lbl.arch': 'Arquitetura do Sistema',
+        'lbl.tools': 'Ecossistema e Ferramentas:',
+
+        // Case 01
+        'c1.scope': 'SaaS B2B Multi-Vertical · WhatsApp, CRM e Mídia Paga',
+        'c1.title': 'Aquisição Conversacional com IA e Atribuição de Funil Completo',
+        'c1.role': 'MarTech & AI Operations Builder · Arquitetura de 0 a 1, integrações externas e operação em produção',
+        'c1.challenge': 'Leads B2B de alta intenção fora do horário comercial (29% após o expediente e 9% nos fins de semana) esfriavam antes do atendimento humano, enquanto uma auditoria de ponta a ponta revelou 585 conversas qualificadas que nunca viraram negócio no CRM.',
+        'c1.solution': 'Concebi e construí o motor operacional de classificação, enriquecimento e roteamento, configurando ponta a ponta as integrações com WhatsApp Business, agente de IA 24/7, rodízio no CRM, alertas rígidos de SLA e auditoria de sinais de conversão.',
+        'c1.impact': 'Originou <strong>14,5% dos novos clientes B2B do ano</strong> (~1 em cada 7) e <strong>13,9% da receita nova de primeiro ano</strong> (13,3% do novo MRR), com mediana de <strong>14 segundos</strong> na primeira resposta, <strong>94,7%</strong> de entrega ao comercial e <strong>~425 horas estimadas</strong> devolvidas ao pré-vendas.',
+        'c1.k1m': 'Novos Clientes',
+        'c1.k1c': '~1 em cada 7 no ano',
+        'c1.k2m': 'Receita 1º Ano',
+        'c1.k2c': '13,3% do novo MRR',
+        'c1.k3m': 'Mediana 1ª Resposta',
+        'c1.k3c': '90% em até 39 segundos',
+        'c1.k4m': 'Entrega ao CRM',
+        'c1.k4c': 'Janela 4 sem (>90% nov)',
+        'c1.k5m': 'Horas de SDR Salvas',
+        'c1.k5c': '2.125 leads a ~12m/lead',
+        'c1.funnelTitle': 'Fluxo de Atribuição em Ciclo Fechado',
+        'c1.f1': 'Entrada Rastreada',
+        'c1.f1s': 'Anúncios, LPs, QR Codes',
+        'c1.f2': 'Qualificação IA 24/7',
+        'c1.f2s': '14s mediana resposta',
+        'c1.f3': 'Classificação no OS',
+        'c1.f3s': 'Lead vs. suporte/spam',
+        'c1.f4': 'CRM + SLA 4h/24h',
+        'c1.f4s': '94,7% de entrega',
+        'c1.f5': 'Sync Receita 15 min',
+        'c1.f5s': 'Relatório Pulso semanal',
+        'c1.s1': '<strong>Passagem ao CRM como etapa rastreada:</strong> Todo lead qualificado exige contexto, dono e prazo, ou aparece explicitamente como vazamento semanal.',
+        'c1.s2': '<strong>Fonte única de verdade com Vendas:</strong> Atribuição alinhada estritamente à planilha mestre de contratos do Comercial em vez de contagens só de marketing.',
+        'c1.s3': '<strong>Rastreio da visita ao contrato:</strong> Links curtos rastreados conectando cliques de campanha diretamente às conversas no WhatsApp e ao CRM.',
+        'c1.s4': '<strong>Governança de sinais de conversão:</strong> Auditoria dos eventos enviados à Meta CAPI e Google Ads e especificação de trava pré-classificação para barrar spam e descartes nos lances.',
+        'c1.a1': '<strong>Links de entrada rastreados:</strong> Anúncios, LPs e QR Codes capturam campanha e origem da visita.',
+        'c1.a2': '<strong>Qualificação 24/7 com IA:</strong> Agente oficial no WhatsApp diagnostica dores e perfil da empresa em segundos.',
+        'c1.a3': '<strong>Classificação no Marketing OS interno:</strong> Separa oportunidades reais de suporte, vagas e spam, enriquecendo os dados da empresa.',
+        'c1.a4': '<strong>Passagem automatizada ao Bitrix24 e SLAs:</strong> Rodízio de executivos exigindo campos obrigatórios (nome, empresa, intenção), enviando indefinidos para triagem e disparando alertas em 4 horas úteis (executivo) e 24 horas úteis (gerente).',
+        'c1.a5': '<strong>Fechamento do ciclo:</strong> Sincronização de etapas e contratos a cada 15 minutos alimentando o relatório executivo semanal (Relatório Pulso).',
+        'c1.tools': 'WhatsApp Business · Plataforma de IA Conversacional · Marketing OS Próprio · Middleware CRM · Bitrix24 · Meta CAPI e Conversões Offline Google Ads',
+
+        // Case 02
+        'c2.scope': 'Agente Comercial em Produção e Padrões de IA para o Time',
+        'c2.title': 'Governança e Framework de Avaliação de IA em Produção',
+        'c2.role': 'AI Operations Builder · Desenho de 0 a 1 da suíte de avaliação, orquestração multimodelo e protocolo de governança',
+        'c2.challenge': 'Alterar um agente comercial em produção dependia de percepção subjetiva com alto risco de regressão silenciosa, prompts legados atingiram limites com regras conflitantes, e testes sem trava junto ao uso despadronizado de LLMs inflavam os custos (75% dos tokens do time iam para reler conversas longas).',
+        'c2.solution': 'Concebi e construí uma suíte isolada de avaliação e portão de publicação em homologação com personas geradas de 17.740 mensagens anonimizadas, juízes multimodelo em 22 critérios, tetos de custo em degraus e protocolo modular de 57 itens.',
+        'c2.impact': 'Elevou a aprovação da arquitetura v2 em homologação de <strong>40% para 72%</strong> no geral (+32 p.p.), <strong>12% para 95%</strong> em aderência de voz (+83 p.p.) e <strong>31% para 69%</strong> em qualidade comercial (+38 p.p.), instituindo um <strong>teto rígido de 15%</strong> para testes após diagnosticar <strong>88%</strong> de peso de ensaios sem trava.',
+        'c2.vizTitle': 'Benchmark em Homologação: Legado vs. Arquitetura v2',
+        'c2.leg': 'Legado',
+        'c2.b1': 'Aprovação Geral (22 Critérios)',
+        'c2.b2': 'Aderência de Voz da Marca',
+        'c2.b3': 'Qualidade Comercial',
+        'c2.costTag': 'GOVERNANÇA DE CUSTO',
+        'c2.costDesc': 'Diagnosticado 88% de gasto sem trava em testes no consumo mensal de IA. Instituídas pré-checagens em degraus e teto rígido de 15% da produção com estimativa prévia antes de cada rodada.',
+        'c2.note': 'Nota metodológica: Métricas controladas de simulador em homologação para validar prontidão antes do tráfego real, independentes da atribuição histórica anual de vendas.',
+        'c2.s1': '<strong>Portão automático de regressão zero:</strong> Bloqueia qualquer candidata abaixo da produção e exige sempre aprovação nominal humana antes de publicar.',
+        'c2.s2': '<strong>Isolamento em sandbox de homologação:</strong> Nunca testa alterações de prompt ou base em leads reais.',
+        'c2.s3': '<strong>Protocolo modular de 57 itens em 3 camadas:</strong> Separa Função, Setor e Cliente, pronto para escalar a novas áreas como Suporte (29% das entradas em semanas auditadas).',
+        'c2.s4': '<strong>Checagens em degraus:</strong> Roda validações leves primeiro antes de acionar rodadas multimodelo sob o teto de 15%.',
+        'c2.a1': '<strong>Agrupamento de críticas em defeitos:</strong> Consolida anotações de Vendas e Marketing em tickets codificados.',
+        'c2.a2': '<strong>Base de conhecimento versionada:</strong> Prompts, 22 habilidades modulares, 30 documentos e 68 vídeos sob controle de versão e aprovação nominal.',
+        'c2.a3': '<strong>Simulador de compradores:</strong> Personas realistas construídas a partir de 17.740 mensagens históricas anonimizadas.',
+        'c2.a4': '<strong>Juízes multimodelo (LLM-as-a-Judge):</strong> Avaliam 22 critérios com arbitragem dupla em casos limítrofes e protocolo contínuo de calibração humana (meta de 99% de confiança).',
+        'c2.a5': '<strong>Padrões de IA para o time:</strong> Kit de configuração em arquivo único, níveis de acesso por perfil e cofre centralizado de chaves cifradas.',
+        'c2.tools': 'Suíte Própria de Evals · LLMs Multimodelo (Claude + Modelos Juízes) · Sandbox de Homologação · Base Versionada · Cofre Criptografado de Chaves',
+
+        // Case 03
+        'c3.scope': 'Ecossistema Web de Aquisição B2B Multi-Vertical',
+        'c3.title': 'Fábrica Própria de Landing Pages e Performance Mobile (CRO)',
+        'c3.role': 'Web Strategy, CRO & MarTech Builder · Transformei o desafio aberto da liderança de padronizar LPs e apresentações em uma plataforma completa de 0 a 1',
+        'c3.challenge': 'A liderança precisava padronizar landing pages e apresentações comerciais web em múltiplas verticais B2B sem depender de fila técnica, sem falhas de rastreio/privacidade e superando a lentidão mobile da infraestrutura WordPress legada (1.385+ publicações).',
+        'c3.solution': 'Idealizei e construí uma Fábrica de Landing Pages com moldura travada de marca, aceite LGPD, catálogo único de formulários e tags GA4, permitindo que analistas ajustem textos via IA e publiquem páginas aprovadas em ~6 minutos.',
+        'c3.impact': '<strong>19 LPs por segmento</strong> no ar (mediana de 5 dias até aprovação final), redução de <strong>64%</strong> na primeira tela de apresentações web (3,3s → 1,2s; PageSpeed mobile de laboratório 68 a 73 → 86 a 96), novas LPs nascendo entre <strong>89 e 95</strong> (prévia do site novo em 98; 100/100 acessibilidade) e conversões de <strong>34,8%</strong> em webinar e <strong>11,9%</strong> em geração de demanda B2B.',
+        'c3.pATitle': 'Painel A · Benchmarks de Performance (Separados por Ativo)',
+        'c3.a1Tag': 'Apresentações Web',
+        'c3.a1Sub': '1ª tela mobile · Lighthouse 68 a 73 → 86 a 96',
+        'c3.a2Tag': 'Novas LPs Segmentadas',
+        'c3.a2Val': 'PageSpeed 89 a 95',
+        'c3.a2Sub': '100/100 acessibilidade · Prévia do site em 98',
+        'c3.velLabel': 'Velocidade de Entrega (Out a Dez)',
+        'c3.velVal': '19 LPs no ar · 5 dias mediana · deploy CI/CD ~6 min',
+        'c3.velNote': 'Primeiras versões frequentemente no ar no mesmo dia; notas de laboratório mobile no Google Lighthouse.',
+        'c3.pBTitle': 'Painel B · Conversão Digital por Oferta',
+        'c3.o1': 'Captura de Webinar',
+        'c3.o1s': '192 / 551 visitas GA4',
+        'c3.o2': 'Demanda B2B Reforma Tributária',
+        'c3.o2s': '72 / 604 visitas GA4',
+        'c3.oNote': 'Visitas GA4 vs. leads validados no banco central, separados por intenção da oferta.',
+        'c3.s1': '<strong>Liberdade criativa dentro de travas:</strong> Copy desacoplado do layout garantindo identidade visual, registro literal de aceite LGPD, catálogo único de formulários e tags GA4 automáticas.',
+        'c3.s2': '<strong>Continuidade dinâmica anúncio-página:</strong> Títulos adaptados automaticamente à promessa exata clicada no anúncio.',
+        'c3.s3': '<strong>Performance como portão de publicação:</strong> PageSpeed mobile e QA automatizado obrigatórios na aprovação.',
+        'c3.s4': '<strong>Diagnóstico de CRO por oferta:</strong> Separa iscas de alta conversão de ofertas de baixa resposta para orientar público e proposta de valor.',
+        'c3.a1': '<strong>Edição assistida por IA:</strong> Analistas editam copy via IA ou painel interno, restritos estritamente às suas marcas.',
+        'c3.a2': '<strong>QA automatizado e aprovação nominal:</strong> Valida regras de marca, formulários, rastreio e velocidade antes da assinatura do admin.',
+        'c3.a3': '<strong>Publicação contínua via CI/CD:</strong> Deploy automático em ~6 minutos com política obrigatória de redirects para nenhuma URL quebrar.',
+        'c3.a4': '<strong>Captura à prova de falhas:</strong> Grava primeiro no banco central (fonte da verdade) antes de enviar ao CRM, com painel de reenvio garantindo perda zero.',
+        'c3.tools': 'Next.js / React (SSR) · Supabase · CI/CD em Nuvem · GA4 · Google Search Console · PageSpeed Insights · Integrações de Automação CRM',
+
+        // Case 04
+        'c4.scope': 'Fluxo Cross-Funcional, Governança de Mídia Paga e Entrada de Demandas',
+        'c4.title': 'Marketing OS Nativo em IA e Operações de Mídia Paga',
+        'c4.role': 'Marketing Operations & MarTech Builder · Transformei a visão aberta de centralizar operações e mídia paga em uma plataforma com MCP e APIs externas ponta a ponta',
+        'c4.challenge': 'Pedidos, execução criativa, contas de mídia paga e resultados comerciais viviam espalhados em ferramentas desconectadas, escondendo gargalos reais, impedindo comparações entre contas e deixando a IA fora da rotina.',
+        'c4.solution': 'Construí um Marketing OS interno unificado operável pela tela ou por conversa com IA (400+ ações via MCP) sob permissões por perfil, integrando APIs da Meta e do Google Ads com governança human-in-the-loop e telemetria de ciclo.',
+        'c4.impact': 'Centralizar a operação elevou as entregas trimestrais em <strong>63%</strong> (399 → 651 entregas em 1.094 itens concluídos), cortou o tempo típico em <strong>43%</strong> (3,9 → 2,2 dias úteis), reduziu a espera externa de <strong>21% para 14%</strong> e provou que <strong>53%</strong> do tempo era fila, embasando o recém-lançado Portal de Solicitações com IA.',
+        'c4.k1m': 'Volume 3º → 4º Tri',
+        'c4.k1c': '399 → 651 (1.094 total)',
+        'c4.k2m': 'Tempo Típico',
+        'c4.k2c': '3,9 → 2,2 dias úteis',
+        'c4.k3m': 'Espera Externa',
+        'c4.k3c': 'Travado em aprovações externas',
+        'c4.k4m': '90 Campanhas Meta',
+        'c4.k4c': '5 contas + sync conv. offline',
+        'c4.vizTitle': 'Telemetria de Tempo de Ciclo (1.050 entregas medidas)',
+        'c4.seg1': '53% Fila',
+        'c4.seg2': '29% Produção',
+        'c4.seg3': '18% Espera',
+        'c4.vizNote': 'Diagnóstico decisivo: provar 53% de fila mostrou que priorizar na entrada, e não produzir mais rápido, era a próxima alavanca, motivando o recém-lançado Portal de Solicitações com IA.',
+        'c4.s1': '<strong>Espinha dorsal única:</strong> Unificou tarefas, avisos, monitoramento de anúncios, agentes de IA e esteiras de conteúdo no mesmo banco e modelo de permissões.',
+        'c4.s2': '<strong>IA com o crachá do usuário:</strong> 400+ ações via MCP herdam estritamente as permissões de tela de cada pessoa.',
+        'c4.s3': '<strong>Redesenho de entrada guiado por telemetria:</strong> Provou que priorização na entrada era a próxima alavanca após os ganhos de Q3→Q4, fundamentando o Portal com IA.',
+        'c4.s4': '<strong>Mídia paga human-in-the-loop:</strong> IA vigia tetos horários e propõe ajustes com motivo, impacto esperado e plano de reversão, enquanto todo anúncio nasce pausado e só admins ativam verba ou sobem orçamento.',
+        'c4.a1': '<strong>Cards de execução e rastreabilidade:</strong> Controlam donos, prazos (com justificativa obrigatória para alterações), aprovações de peças e divisão de ciclo.',
+        'c4.a2': '<strong>Portal de Solicitações com IA (recém-lançado):</strong> Entrevista solicitantes para montar briefings estruturados e envia para aval do gestor antes da triagem.',
+        'c4.a3': '<strong>Visibilidade de mídia e agência:</strong> Códigos curtos de campanha ligam criativo, LP, conversa e contrato, registrando toda edição (inclusive da agência externa) e sincronizando conversões offline no Google e Meta.',
+        'c4.a4': '<strong>Segurança em 3 camadas:</strong> Trava do MCP, validação no servidor e regras de acesso por linha no banco de dados.',
+        'c4.tools': 'React / TanStack Start · Model Context Protocol (MCP) · Supabase · APIs Meta e Google Ads · Integrações Sociais/WhatsApp · Sincronização CRM',
+
+        // AI Lab Spotlight
+        'lab.eyebrow': 'DESTAQUE AI LAB',
+        'lab.title': 'AI Lab Spotlight: Esteiras Automatizadas de Áudio e Vídeo',
+        'lab.c1Tag': 'ESTEIRA DE ÁUDIO',
+        'lab.c1Title': 'Boletim Diário de Mercado',
+        'lab.c1Desc': 'Fluxo noturno automatizado (coleta em fontes → roteiro → voz clonada autorizada da liderança → revisão de áudio e trilha → distribuição agendada) gerando às 19h e entregando às 7h20. Entregou <strong>60 / 60 dias úteis consecutivos</strong> sem falhar uma edição.',
+        'lab.c2Tag': 'ESTEIRA DE VÍDEO',
+        'lab.c2Badge': '-50% paradas',
+        'lab.c2Title': 'Esteira de Edição de Vídeo com IA',
+        'lab.c2Desc': 'Produção padronizada de depoimentos do bruto ao final (corte automático, cor, motion graphics, legendas no manual da marca) em três paradas fixas em lote (plano de corte, prévia completa, entrega final), cortando aprovações de <strong>6 → 3</strong> e recompressões de <strong>até 6 → 2</strong>, com disciplina de portfólio (modelos reutilizáveis, encerrando formatos sem retorno sem perder a infraestrutura).',
+
+        // Operating Principles
+        'prin.eyebrow': 'PRINCÍPIOS DE OPERAÇÃO',
+        'prin.title': 'Como Construo e Governo Sistemas',
+        'prin.p1Title': 'Receita Real Acima de Métricas de Vaidade',
+        'prin.p1Desc': 'A atribuição segue estritamente a planilha mestre de contratos de Vendas em vez de contagens isoladas de mídia ou estimativas de marketing.',
+        'prin.p2Title': 'Travas de Governança Antes da Escala',
+        'prin.p2Desc': 'Nenhum prompt de IA, landing page ou automação chega à produção sem isolamento em sandbox, QA automático e regras travadas de marca e privacidade.',
+        'prin.p3Title': 'Medir Gargalos Antes de Otimizar',
+        'prin.p3Desc': 'Auditorias de funil e telemetria de tempo de ciclo mostram onde está a alavanca real (585 leads sem negócio, 53% de fila, 88% de gasto sem trava em testes).',
+        'prin.p4Title': 'Supervisão Humana em Verba e Risco',
+        'prin.p4Desc': 'A IA cuida de qualificação 24/7, agrupamento e propostas de otimização. Ligar verba, subir orçamento e publicar versões de IA continuam aprovações humanas explícitas.',
+
+        // Contact
+        'contact.eyebrow': 'CONTATO',
+        'contact.title': 'Vamos conversar sobre Growth, MarTech, Marketing Ops ou AI Operations.',
+        'contact.subtitle': 'Fico à disposição para detalhar decisões de arquitetura, atribuição ou demonstrações anonimizadas em conversa.',
+        'contact.copyBtn': 'gustavopilotti@gmail.com',
+        'contact.sendBtn': 'Enviar E-mail',
+        'contact.pdfBtn': 'Salvar PDF Executivo',
+        'contact.nda': 'Conformidade com NDA: nomes de empresa, identificadores internos de marcas/ferramentas e valores exatos de receita foram omitidos por padrão.',
+
+        copiedInline: 'Copiado!',
+        toastCopied: 'gustavopilotti@gmail.com copiado para a área de transferência',
+      },
+    };
+
+    /* LANGUAGE ENGINE */
+    function setLanguage(lang) {
+      currentLang = lang === 'pt' ? 'pt' : 'en';
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+      const dict = I18N[currentLang];
+      document.title = dict.docTitle;
+
+      const btnEn = document.getElementById('lang-btn-en');
+      const btnPt = document.getElementById('lang-btn-pt');
+      if (btnEn && btnPt) {
+        const isEn = currentLang === 'en';
+        btnEn.setAttribute('aria-pressed', String(isEn));
+        btnPt.setAttribute('aria-pressed', String(!isEn));
+        btnEn.className = isEn
+          ? 'min-h-[36px] min-w-[38px] px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition-colors cursor-pointer bg-accentSoft text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+          : 'min-h-[36px] min-w-[38px] px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition-colors cursor-pointer text-secondary hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+        btnPt.className = !isEn
+          ? 'min-h-[36px] min-w-[38px] px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition-colors cursor-pointer bg-accentSoft text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+          : 'min-h-[36px] min-w-[38px] px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition-colors cursor-pointer text-secondary hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('mobile-drawer-close');
+      const backTopBtn = document.getElementById('back-to-top');
+      if (menuBtn) menuBtn.setAttribute('aria-label', dict.ariaOpenMenu);
+      if (closeBtn) closeBtn.setAttribute('aria-label', dict.ariaCloseMenu);
+      if (backTopBtn) backTopBtn.setAttribute('aria-label', dict.ariaBackToTop);
+
+      syncMasterDetailsLabel();
+
+      try {
+        localStorage.setItem('gp_portfolio_lang', currentLang);
+      } catch (e) {}
+    }
+
+    /* SYNCHRONIZED NATIVE <details> ACCORDIONS */
+    function syncMasterDetailsLabel() {
+      const items = [...document.querySelectorAll('details.case-details')];
+      const allOpen = items.length > 0 && items.every((d) => d.open);
+      const label = document.getElementById('master-accordion-label');
+      if (label) {
+        const key = allOpen ? 'cases.collapseAll' : 'cases.expandAll';
+        label.setAttribute('data-i18n', key);
+        label.textContent = I18N[currentLang][key];
+      }
+    }
+
+    function toggleAllDetails() {
+      const items = [...document.querySelectorAll('details.case-details')];
+      const allOpen = items.every((d) => d.open);
+      items.forEach((d) => {
+        d.open = !allOpen;
+      });
+      syncMasterDetailsLabel();
+    }
+
+    /* IOS-SAFE MOBILE DRAWER */
+    function openMobileDrawer() {
+      if (isDrawerOpen) return;
+      isDrawerOpen = true;
+      lockedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${lockedScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+
+      document.getElementById('mobile-drawer-overlay').setAttribute('data-open', 'true');
+      document.getElementById('mobile-drawer-panel').setAttribute('data-open', 'true');
+      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'true');
+      document.getElementById('icon-hamburger').classList.add('hidden');
+      document.getElementById('icon-close').classList.remove('hidden');
+    }
+
+    function closeMobileDrawer() {
+      if (!isDrawerOpen) return;
+      isDrawerOpen = false;
+      document.getElementById('mobile-drawer-overlay').setAttribute('data-open', 'false');
+      document.getElementById('mobile-drawer-panel').setAttribute('data-open', 'false');
+      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
+      document.getElementById('icon-hamburger').classList.remove('hidden');
+      document.getElementById('icon-close').classList.add('hidden');
+
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      window.scrollTo(0, lockedScrollY);
+    }
+
+    function toggleMobileDrawer() {
+      if (isDrawerOpen) closeMobileDrawer();
+      else openMobileDrawer();
+    }
+
+    /* DETERMINISTIC ANCHOR SCROLLING & RAF SCROLL-SPY */
+    function getHeaderHeight() {
+      const header = document.getElementById('site-header');
+      return header ? header.offsetHeight : 64;
+    }
+
+    function setActiveNav(activeId) {
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const isMatch = Boolean(activeId) && link.getAttribute('data-section') === activeId;
+        link.classList.toggle('is-active', isMatch);
+      });
+    }
+
+    function navigateToAnchor(targetId, shouldPulse) {
+      if (isDrawerOpen) closeMobileDrawer();
+
+      if (!targetId || targetId === 'top') {
+        spyLockUntil = Date.now() + 900;
+        setActiveNav(null);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      const headerH = getHeaderHeight();
+      const targetY = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - headerH - 20));
+
+      const navSection = targetId.startsWith('case-') ? 'cases' : targetId;
+      if (NAV_SECTION_IDS.includes(navSection)) {
+        setActiveNav(navSection);
+        spyLockUntil = Date.now() + 900;
+      }
+
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+
+      if (shouldPulse) {
+        target.classList.remove('highlight-pulse');
+        void target.offsetWidth;
+        target.classList.add('highlight-pulse');
+        setTimeout(() => target.classList.remove('highlight-pulse'), 1450);
+      }
+    }
+
+    /* COPY EMAIL WITH EXECCOMMAND FALLBACK */
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const textEl = document.getElementById('toast-message');
+      if (!container || !textEl) return;
+      textEl.textContent = msg;
+      container.classList.remove('opacity-0');
+      container.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.remove('opacity-100');
+        container.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function copyEmail(triggerBtn) {
+      const onCopied = () => {
+        const label = triggerBtn ? triggerBtn.querySelector('.copy-email-label') : null;
+        if (label) {
+          const originalKey = label.getAttribute('data-i18n');
+          label.textContent = I18N[currentLang].copiedInline;
+          setTimeout(() => {
+            if (originalKey && I18N[currentLang][originalKey]) {
+              label.textContent = I18N[currentLang][originalKey];
+            }
+          }, 1800);
+        }
+        showToast(I18N[currentLang].toastCopied);
+      };
+
+      try {
+        fallbackCopyText(EMAIL_ADDRESS);
+        onCopied();
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL_ADDRESS).then(onCopied).catch(() => {});
+        }
+      }
+    }
+
+    /* PRINT HOOKS: EXPAND ALL <details> AND RESTORE */
+    window.addEventListener('beforeprint', () => {
+      const items = [...document.querySelectorAll('details.case-details')];
+      prePrintStates = items.map((d) => d.open);
+      items.forEach((d) => { d.open = true; });
+    });
+
+    window.addEventListener('afterprint', () => {
+      if (!prePrintStates) return;
+      const items = [...document.querySelectorAll('details.case-details')];
+      items.forEach((d, idx) => { d.open = Boolean(prePrintStates[idx]); });
+      prePrintStates = null;
+      syncMasterDetailsLabel();
+    });
+
+    /* INIT */
+    window.addEventListener('DOMContentLoaded', () => {
+      let savedLang = 'en';
+      try {
+        const stored = localStorage.getItem('gp_portfolio_lang');
+        if (stored === 'en' || stored === 'pt') savedLang = stored;
+      } catch (e) {}
+      setLanguage(savedLang);
+
+      /* Sync master button whenever an individual <details> toggles */
+      document.querySelectorAll('details.case-details').forEach((d) => {
+        d.addEventListener('toggle', syncMasterDetailsLabel);
+      });
+
+      /* Intercept all internal anchor clicks */
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        if (!href) return;
+        e.preventDefault();
+        const targetId = href.slice(1);
+        const shouldPulse = link.getAttribute('data-pulse') === 'true';
+        navigateToAnchor(targetId, shouldPulse);
+      });
+
+      /* Escape closes mobile drawer */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isDrawerOpen) closeMobileDrawer();
+      });
+
+      /* Scroll-spy + Reading progress + Back-to-top via requestAnimationFrame */
+      const progressBar = document.getElementById('reading-progress-bar');
+      const backToTop = document.getElementById('back-to-top');
+      let ticking = false;
+
+      const updateOnScroll = () => {
+        ticking = false;
+        if (isDrawerOpen) return;
+
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct + '%';
+
+        if (backToTop) {
+          const show = scrollTop > 600;
+          backToTop.classList.toggle('opacity-100', show);
+          backToTop.classList.toggle('pointer-events-auto', show);
+          backToTop.classList.toggle('opacity-0', !show);
+          backToTop.classList.toggle('pointer-events-none', !show);
+        }
+
+        if (Date.now() <= spyLockUntil) return;
+
+        if (maxScroll > 0 && window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 40) {
+          setActiveNav('contact');
+          return;
+        }
+
+        const threshold = getHeaderHeight() + 120;
+        const systemEl = document.getElementById('system');
+        if (systemEl && systemEl.getBoundingClientRect().top > threshold) {
+          setActiveNav(null);
+          return;
+        }
+
+        let activeId = null;
+        for (const id of NAV_SECTION_IDS) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= threshold) {
+            activeId = id;
+          }
+        }
+        setActiveNav(activeId);
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateOnScroll);
+          }
+        },
+        { passive: true }
+      );
+      updateOnScroll();
+    });
+  </script>
+</body>
+</html>
