@@ -202,14 +202,14 @@
       }
     }
 
-    /* Clean Executive PDF Print Styles */
+    /* Clean Executive PDF Print Styles (6 balanced A4 pages) */
     @media print {
       @page {
         size: A4 portrait;
         margin: 8mm 10mm;
       }
 
-      /* Escala todas as medidas rem do Tailwind proporcionalmente para A4 */
+      /* Scale Tailwind rem spacing and typography proportionally for A4 */
       html {
         font-size: 11px !important;
       }
@@ -217,12 +217,14 @@
       header,
       nav,
       .no-print,
-      #mobile-menu,
-      #case-filter-bar,
-      #system [class*="lg:hidden"] {
+      #mobile-drawer-overlay,
+      #mobile-drawer-panel,
+      #system [class*="lg:hidden"],
+      #system [class*="-right-3"] {
         display: none !important;
       }
 
+      html,
       body {
         background: #FFFFFF !important;
         color: #111827 !important;
@@ -230,15 +232,20 @@
         print-color-adjust: exact !important;
       }
 
-      /* Mantem o titulo do Hero proporcional na Pagina 1 */
-      h1 {
-        font-size: 24pt !important;
-        line-height: 1.15 !important;
+      .hero-dot-grid {
+        background-image: none !important;
+        background-color: #FFFFFF !important;
       }
 
-      section {
-        padding-top: 8px !important;
-        padding-bottom: 8px !important;
+      h1 {
+        font-size: 23pt !important;
+        line-height: 1.18 !important;
+      }
+
+      section,
+      footer {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
         margin: 0 !important;
       }
 
@@ -247,72 +254,111 @@
         page-break-after: avoid !important;
       }
 
-      /* Coloca os 4 modulos da Arquitetura em linha para caber junto com o Hero na Pagina 1 */
-      #system .grid,
-      .system-grid {
+      /* Explicit A4 print grids (overrides lg: breakpoint collapse on portrait A4) */
+      .print-cols-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .print-cols-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .print-cols-4 {
         display: grid !important;
         grid-template-columns: repeat(4, 1fr) !important;
         gap: 8px !important;
       }
 
-      /* Inicia os Estudos de Caso limpos no topo da Pagina 2 */
-      #cases,
-      #case-studies,
-      section:has([id^="case-"]) {
-        break-before: page !important;
-        page-break-before: always !important;
+      .print-cols-5 {
+        display: grid !important;
+        grid-template-columns: repeat(5, 1fr) !important;
+        gap: 6px !important;
       }
 
-      /* Fecha cada estudo de caso inteiro em 1 unica pagina */
-      article,
-      .case-card,
-      [id^="case-"] {
+      .print-cols-5 > * {
+        grid-column: span 1 / span 1 !important;
+      }
+
+      .print-cols-12 {
+        display: grid !important;
+        grid-template-columns: repeat(12, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .print-span-7 {
+        grid-column: span 7 / span 7 !important;
+      }
+
+      .print-span-5 {
+        grid-column: span 5 / span 5 !important;
+      }
+
+      /* Page 2: Start Flagship Cases cleanly at top */
+      #cases {
+        break-before: page !important;
+        page-break-before: always !important;
+        border-top: none !important;
+      }
+
+      .print-cases-stack > * + * {
+        margin-top: 0 !important;
+      }
+
+      /* Pages 2 to 5: One complete Case Study per A4 page */
+      article[id^="case-"] {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
-        padding: 10px 14px !important;
-        margin-bottom: 10px !important;
+        padding: 12px 14px !important;
+        margin-bottom: 0 !important;
         box-shadow: none !important;
       }
 
-      /* Forca os cases 02, 03 e 04 a comecarem sempre no topo de uma nova folha */
-      [id^="case-"] + [id^="case-"],
-      article + article {
+      article[id^="case-"] + article[id^="case-"] {
         break-before: page !important;
         page-break-before: always !important;
       }
 
-      [id^="case-"] p,
-      [id^="case-"] li {
-        font-size: 7.8pt !important;
-        line-height: 1.26 !important;
+      article[id^="case-"] p,
+      article[id^="case-"] li {
+        font-size: 8pt !important;
+        line-height: 1.3 !important;
       }
 
-      [id^="case-"] ul,
-      [id^="case-"] ol {
+      article[id^="case-"] ul,
+      article[id^="case-"] ol {
         margin-top: 3px !important;
         margin-bottom: 3px !important;
       }
 
-      details,
-      .case-details {
+      details.case-details {
         display: block !important;
+        margin-top: 10px !important;
+        padding-top: 8px !important;
         break-inside: avoid !important;
       }
 
-      /* Agrupa AI Lab, Principios e Contato limpos na pagina final */
-      #ai-lab {
-        break-before: page !important;
-        page-break-before: always !important;
+      details.case-details > div {
+        padding-top: 4px !important;
       }
 
-      #ai-lab,
+      /* Page 6: Group AI Lab, Operating Principles, and Contact cleanly */
+      #spotlight {
+        break-before: page !important;
+        page-break-before: always !important;
+        border-top: none !important;
+      }
+
+      #spotlight,
       #principles,
       #contact {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
     }
-    
   </style>
 </head>
 <body class="font-sans text-ink antialiased selection:bg-accentSoft selection:text-accent">
@@ -360,9 +406,9 @@
   </header>
 
   <!-- MOBILE SLIDE-OVER DRAWER OVERLAY & PANEL -->
-  <div id="mobile-drawer-overlay" data-open="false" onclick="closeMobileDrawer()" class="fixed inset-0 z-40 bg-ink/35 backdrop-blur-[2px]" aria-hidden="true"></div>
+  <div id="mobile-drawer-overlay" data-open="false" onclick="closeMobileDrawer()" class="no-print fixed inset-0 z-40 bg-ink/35 backdrop-blur-[2px]" aria-hidden="true"></div>
 
-  <aside id="mobile-drawer-panel" data-open="false" aria-label="Mobile Navigation" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-[320px] bg-surface border-l border-borderStrong shadow-2xl overflow-y-auto">
+  <aside id="mobile-drawer-panel" data-open="false" aria-label="Mobile Navigation" class="no-print fixed top-0 right-0 bottom-0 z-50 w-full max-w-[320px] bg-surface border-l border-borderStrong shadow-2xl overflow-y-auto">
     <div class="px-5 py-4 space-y-4">
       <div class="flex items-center justify-between pb-3 border-b border-hairline">
         <span class="font-mono text-xs uppercase tracking-wider text-muted font-semibold" data-i18n="nav.menuTitle">Navigation</span>
@@ -461,9 +507,9 @@
       </div>
 
       <!-- 4 Hero KPI Strip Cards -->
-      <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 print-cols-4">
         <div class="bg-surface border border-hairline rounded-xl p-5 elevate-card">
-          <div class="font-mono text-2xl sm:text-3xl font-semibold text-accent tabular-nums tracking-tight">14.5%</div>
+          <div class="font-mono text-2xl sm:text-3xl font-semibold text-accent tabular-nums tracking-tight" data-i18n="kpi.k1Val">14.5%</div>
           <div class="mt-1.5 text-sm font-medium text-ink leading-snug" data-i18n="kpi.k1Title">New B2B customers originated</div>
           <div class="mt-0.5 text-xs text-muted" data-i18n="kpi.k1Sub">~1 in 7 annual closed-won deals</div>
         </div>
@@ -503,13 +549,13 @@
       </div>
 
       <div class="bg-surface border border-hairline rounded-2xl p-5 sm:p-7">
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-stretch print-cols-4">
           <!-- Node 01 -> Case 01 -->
           <a href="#case-1" data-pulse="true" class="group relative flex flex-col justify-between p-5 rounded-xl bg-canvas border border-hairline hover:border-accent hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs font-semibold text-accent">01</span>
-                <span class="font-mono text-xs text-muted group-hover:text-accent" aria-hidden="true">↗</span>
+                <span class="font-mono text-xs text-muted group-hover:text-accent no-print" aria-hidden="true">↗</span>
               </div>
               <h3 class="font-semibold text-sm sm:text-[15px] text-ink mt-2" data-i18n="sys.n1Title">Conversational Acquisition</h3>
               <p class="text-xs text-secondary mt-1.5 leading-relaxed" data-i18n="sys.n1Desc">WhatsApp AI → CRM → Revenue Ledger</p>
@@ -526,7 +572,7 @@
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs font-semibold text-accent">02</span>
-                <span class="font-mono text-xs text-muted group-hover:text-accent" aria-hidden="true">↗</span>
+                <span class="font-mono text-xs text-muted group-hover:text-accent no-print" aria-hidden="true">↗</span>
               </div>
               <h3 class="font-semibold text-sm sm:text-[15px] text-ink mt-2" data-i18n="sys.n2Title">AI Quality Gate</h3>
               <p class="text-xs text-secondary mt-1.5 leading-relaxed" data-i18n="sys.n2Desc">Personas → 22-Criteria Judges → Release Gate</p>
@@ -543,7 +589,7 @@
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs font-semibold text-accent">03</span>
-                <span class="font-mono text-xs text-muted group-hover:text-accent" aria-hidden="true">↗</span>
+                <span class="font-mono text-xs text-muted group-hover:text-accent no-print" aria-hidden="true">↗</span>
               </div>
               <h3 class="font-semibold text-sm sm:text-[15px] text-ink mt-2" data-i18n="sys.n3Title">Self-Service LP Factory</h3>
               <p class="text-xs text-secondary mt-1.5 leading-relaxed" data-i18n="sys.n3Desc">AI Copy → QA Gate → 6-min Deploy</p>
@@ -560,7 +606,7 @@
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs font-semibold text-blue-300">04</span>
-                <span class="font-mono text-xs text-neutral-400 group-hover:text-white" aria-hidden="true">↗</span>
+                <span class="font-mono text-xs text-neutral-400 group-hover:text-white no-print" aria-hidden="true">↗</span>
               </div>
               <h3 class="font-semibold text-sm sm:text-[15px] text-white mt-2" data-i18n="sys.n4Title">AI-Native Marketing OS</h3>
               <p class="text-xs text-neutral-300 mt-1.5 leading-relaxed" data-i18n="sys.n4Desc">400+ MCP Actions → Ads APIs → Telemetry</p>
@@ -594,14 +640,14 @@
         </button>
       </div>
 
-      <div class="space-y-10 sm:space-y-12">
+      <div class="space-y-10 sm:space-y-12 print-cases-stack">
 
         <!-- ================================================================
              CASE 01: CONVERSATIONAL AI ACQUISITION & FULL-FUNNEL ATTRIBUTION
         ================================================================ -->
         <article id="case-1" class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 lg:p-10 elevate-card">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span class="font-mono text-xs font-semibold text-accent tracking-wider">CASE 01 · ACQUISITION &amp; ATTRIBUTION</span>
+            <span class="font-mono text-xs font-semibold text-accent tracking-wider" data-i18n="c1.eyebrow">CASE 01 · ACQUISITION &amp; ATTRIBUTION</span>
             <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c1.scope">Multi-Vertical B2B SaaS · WhatsApp, CRM, Paid Media</span>
           </div>
 
@@ -609,7 +655,7 @@
           <p class="mt-1.5 text-xs font-mono text-muted" data-i18n="c1.role">MarTech &amp; AI Operations Builder · 0-to-1 architecture, external integrations, and production ownership</p>
 
           <!-- Executive 3-Column Summary -->
-          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline">
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline print-cols-3">
             <div>
               <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.challenge">Challenge</h4>
               <p class="text-sm text-secondary leading-relaxed" data-i18n="c1.challenge">High-intent B2B leads arriving outside business hours (29% after hours, 9% weekends) went cold before manual follow-up, while an end-to-end funnel audit uncovered 585 qualified conversations that never became CRM deals.</p>
@@ -626,14 +672,14 @@
 
           <!-- Visual Data Module: KPI Grid + Full-Funnel Progression -->
           <div class="mt-6 space-y-5">
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 print-cols-5">
               <div class="p-3.5 rounded-xl bg-positiveSoft border border-positive/20">
-                <div class="font-mono text-xl font-semibold text-positive tabular-nums">14.5%</div>
+                <div class="font-mono text-xl font-semibold text-positive tabular-nums" data-i18n="c1.k1Val">14.5%</div>
                 <div class="text-xs font-medium text-ink mt-1" data-i18n="c1.k1m">New Customers</div>
                 <div class="text-[11px] text-secondary mt-0.5" data-i18n="c1.k1c">~1 in 7 annual deals</div>
               </div>
               <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
-                <div class="font-mono text-xl font-semibold text-positive tabular-nums">13.9%</div>
+                <div class="font-mono text-xl font-semibold text-positive tabular-nums" data-i18n="c1.k2Val">13.9%</div>
                 <div class="text-xs font-medium text-ink mt-1" data-i18n="c1.k2m">First-Year Revenue</div>
                 <div class="text-[11px] text-secondary mt-0.5" data-i18n="c1.k2c">13.3% of new MRR</div>
               </div>
@@ -643,7 +689,7 @@
                 <div class="text-[11px] text-secondary mt-0.5" data-i18n="c1.k3c">90% within 39 seconds</div>
               </div>
               <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
-                <div class="font-mono text-xl font-semibold text-accent tabular-nums">94.7%</div>
+                <div class="font-mono text-xl font-semibold text-accent tabular-nums" data-i18n="c1.k4Val">94.7%</div>
                 <div class="text-xs font-medium text-ink mt-1" data-i18n="c1.k4m">Sales Handoff</div>
                 <div class="text-[11px] text-secondary mt-0.5" data-i18n="c1.k4c">4-week rolling (&gt;90% Nov)</div>
               </div>
@@ -657,7 +703,7 @@
             <!-- Visual Full-Funnel Progression -->
             <div class="p-4 sm:p-5 rounded-xl bg-canvas border border-hairline">
               <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-3" data-i18n="c1.funnelTitle">Closed-Loop Attribution Flow</div>
-              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs print-cols-5">
                 <div class="p-3 rounded-lg bg-surface border border-hairline">
                   <span class="font-mono text-[10px] font-semibold text-accent">01</span>
                   <div class="font-medium text-ink mt-0.5" data-i18n="c1.f1">Tracked Entry</div>
@@ -697,7 +743,7 @@
             </summary>
 
             <div class="pt-5 space-y-6 text-sm text-secondary leading-relaxed">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 print-cols-2">
                 <div>
                   <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.strategy">Strategy &amp; Key Decisions</h4>
                   <ul class="space-y-2 list-disc pl-4">
@@ -709,7 +755,7 @@
                 </div>
 
                 <div>
-                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">5-Step System Architecture</h4>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">System Architecture</h4>
                   <ol class="space-y-2 list-decimal pl-4">
                     <li data-i18n="c1.a1"><strong>Tracked entry links:</strong> Ads, LPs, and QR codes capture campaign and visit origin.</li>
                     <li data-i18n="c1.a2"><strong>24/7 AI qualification:</strong> Official WhatsApp agent diagnoses buyer pain points and company profile immediately.</li>
@@ -733,7 +779,7 @@
         ================================================================ -->
         <article id="case-2" class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 lg:p-10 elevate-card">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span class="font-mono text-xs font-semibold text-accent tracking-wider">CASE 02 · AI GOVERNANCE &amp; EVALS</span>
+            <span class="font-mono text-xs font-semibold text-accent tracking-wider" data-i18n="c2.eyebrow">CASE 02 · AI GOVERNANCE &amp; EVALS</span>
             <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c2.scope">Customer-Facing Conversational AI &amp; Team-Wide LLM Standards</span>
           </div>
 
@@ -741,7 +787,7 @@
           <p class="mt-1.5 text-xs font-mono text-muted" data-i18n="c2.role">AI Operations Builder · 0-to-1 evaluation suite design, multi-model orchestration, and governance protocol</p>
 
           <!-- Executive 3-Column Summary -->
-          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline">
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline print-cols-3">
             <div>
               <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.challenge">Challenge</h4>
               <p class="text-sm text-secondary leading-relaxed" data-i18n="c2.challenge">Iterating on a live B2B sales agent relied on subjective perception with high silent regression risk, legacy prompts hit character limits with conflicting rules, and unthrottled testing plus unstructured LLM habits drove runaway AI spend (75% of team token spend went to re-reading long threads).</p>
@@ -757,8 +803,8 @@
           </div>
 
           <!-- Visual Data Module: Paired Benchmark Bars + Cost Governance Callout -->
-          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div class="lg:col-span-7 p-5 rounded-xl bg-canvas border border-hairline space-y-4">
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch print-cols-12">
+            <div class="lg:col-span-7 print-span-7 p-5 rounded-xl bg-canvas border border-hairline space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted" data-i18n="c2.vizTitle">Staging Benchmark: Legacy vs. v2 Architecture</h4>
                 <div class="flex items-center gap-3 text-[11px] font-mono text-secondary shrink-0">
@@ -770,7 +816,7 @@
               <div class="space-y-1.5">
                 <div class="flex justify-between text-xs gap-2">
                   <span class="font-medium text-ink" data-i18n="c2.b1">Overall Pass Rate (22 Criteria)</span>
-                  <span class="font-mono font-semibold text-positive tabular-nums shrink-0">40% → 72% (+32 pp)</span>
+                  <span class="font-mono font-semibold text-positive tabular-nums shrink-0" data-i18n="c2.b1Val">40% → 72% (+32 pp)</span>
                 </div>
                 <div class="space-y-1">
                   <div class="h-2 rounded-full bg-surface overflow-hidden"><div class="h-full bg-borderStrong rounded-full" style="width: 40%"></div></div>
@@ -781,7 +827,7 @@
               <div class="space-y-1.5">
                 <div class="flex justify-between text-xs gap-2">
                   <span class="font-medium text-ink" data-i18n="c2.b2">Brand Voice Adherence</span>
-                  <span class="font-mono font-semibold text-positive tabular-nums shrink-0">12% → 95% (+83 pp)</span>
+                  <span class="font-mono font-semibold text-positive tabular-nums shrink-0" data-i18n="c2.b2Val">12% → 95% (+83 pp)</span>
                 </div>
                 <div class="space-y-1">
                   <div class="h-2 rounded-full bg-surface overflow-hidden"><div class="h-full bg-borderStrong rounded-full" style="width: 12%"></div></div>
@@ -792,7 +838,7 @@
               <div class="space-y-1.5">
                 <div class="flex justify-between text-xs gap-2">
                   <span class="font-medium text-ink" data-i18n="c2.b3">Commercial Quality</span>
-                  <span class="font-mono font-semibold text-positive tabular-nums shrink-0">31% → 69% (+38 pp)</span>
+                  <span class="font-mono font-semibold text-positive tabular-nums shrink-0" data-i18n="c2.b3Val">31% → 69% (+38 pp)</span>
                 </div>
                 <div class="space-y-1">
                   <div class="h-2 rounded-full bg-surface overflow-hidden"><div class="h-full bg-borderStrong rounded-full" style="width: 31%"></div></div>
@@ -802,11 +848,11 @@
             </div>
 
             <!-- Cost Governance Callout + Methodological Note -->
-            <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+            <div class="lg:col-span-5 print-span-5 flex flex-col justify-between gap-4">
               <div class="p-5 rounded-xl bg-amberSoft border border-amber/20 flex-1 flex flex-col justify-between">
                 <div>
                   <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber" data-i18n="c2.costTag">COST GOVERNANCE</span>
-                  <div class="mt-2 font-mono text-xl font-semibold text-ink tabular-nums">88% → 15% cap</div>
+                  <div class="mt-2 font-mono text-xl font-semibold text-ink tabular-nums" data-i18n="c2.costVal">88% → 15% cap</div>
                   <p class="mt-2 text-xs text-secondary leading-relaxed" data-i18n="c2.costDesc">
                     Diagnosed 88% unthrottled testing overhead in monthly AI spend. Instituted tiered pre-checks plus a hard 15% production ceiling with pre-run cost estimation before every eval cycle.
                   </p>
@@ -829,7 +875,7 @@
             </summary>
 
             <div class="pt-5 space-y-6 text-sm text-secondary leading-relaxed">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 print-cols-2">
                 <div>
                   <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.strategy">Strategy &amp; Key Decisions</h4>
                   <ul class="space-y-2 list-disc pl-4">
@@ -841,7 +887,7 @@
                 </div>
 
                 <div>
-                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">5-Step System Architecture</h4>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">System Architecture</h4>
                   <ol class="space-y-2 list-decimal pl-4">
                     <li data-i18n="c2.a1"><strong>Feedback-to-defect clustering:</strong> Groups Sales and Marketing transcript annotations into coded defect tickets.</li>
                     <li data-i18n="c2.a2"><strong>Versioned knowledge base:</strong> Prompts, 22 modular skills, 30 reference docs, and 68 product videos under version control with named approvals.</li>
@@ -865,7 +911,7 @@
         ================================================================ -->
         <article id="case-3" class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 lg:p-10 elevate-card">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span class="font-mono text-xs font-semibold text-accent tracking-wider">CASE 03 · WEB &amp; MOBILE CRO</span>
+            <span class="font-mono text-xs font-semibold text-accent tracking-wider" data-i18n="c3.eyebrow">CASE 03 · WEB &amp; MOBILE CRO</span>
             <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c3.scope">Multi-Vertical B2B Acquisition Ecosystem</span>
           </div>
 
@@ -873,7 +919,7 @@
           <p class="mt-1.5 text-xs font-mono text-muted" data-i18n="c3.role">Web Strategy, CRO &amp; MarTech Builder · Turned leadership's challenge to standardize LPs and web decks into a 0-to-1 self-service platform</p>
 
           <!-- Executive 3-Column Summary -->
-          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline">
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline print-cols-3">
             <div>
               <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.challenge">Challenge</h4>
               <p class="text-sm text-secondary leading-relaxed" data-i18n="c3.challenge">Leadership needed a scalable way to standardize landing pages and interactive sales decks across distinct B2B verticals without engineering queues, analytics/privacy gaps, or slow mobile loads on legacy WordPress infrastructure (1,385+ posts).</p>
@@ -889,15 +935,15 @@
           </div>
 
           <!-- Visual Data Module: 2-Panel Asset-Separated Comparison -->
-          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 print-cols-12">
             <!-- Panel A: Performance Benchmarks -->
-            <div class="lg:col-span-7 p-5 rounded-xl bg-canvas border border-hairline space-y-4">
+            <div class="lg:col-span-7 print-span-7 p-5 rounded-xl bg-canvas border border-hairline space-y-4">
               <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted" data-i18n="c3.pATitle">Panel A · Performance Benchmarks (Separated by Asset)</h4>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs print-cols-2">
                 <div class="p-3.5 rounded-lg bg-surface border border-hairline">
                   <div class="font-mono text-[10px] uppercase text-muted" data-i18n="c3.a1Tag">Web Sales Decks</div>
-                  <div class="font-mono text-lg font-semibold text-positive tabular-nums mt-1">3.3s → 1.2s (-64%)</div>
+                  <div class="font-mono text-lg font-semibold text-positive tabular-nums mt-1" data-i18n="c3.a1Val">3.3s → 1.2s (-64%)</div>
                   <div class="text-secondary mt-0.5" data-i18n="c3.a1Sub">First-screen load · Lighthouse 68 to 73 → 86 to 96</div>
                 </div>
 
@@ -916,7 +962,7 @@
             </div>
 
             <!-- Panel B: Digital Offer Conversion -->
-            <div class="lg:col-span-5 p-5 rounded-xl bg-canvas border border-hairline flex flex-col justify-between space-y-4">
+            <div class="lg:col-span-5 print-span-5 p-5 rounded-xl bg-canvas border border-hairline flex flex-col justify-between space-y-4">
               <div>
                 <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-3" data-i18n="c3.pBTitle">Panel B · Digital Offer Conversion</h4>
                 <div class="space-y-3">
@@ -925,7 +971,7 @@
                       <div class="text-sm font-medium text-ink" data-i18n="c3.o1">Webinar Capture</div>
                       <div class="font-mono text-[11px] text-muted mt-0.5 tabular-nums" data-i18n="c3.o1s">192 / 551 GA4 visits</div>
                     </div>
-                    <span class="font-mono text-2xl font-semibold text-positive tabular-nums">34.8%</span>
+                    <span class="font-mono text-2xl font-semibold text-positive tabular-nums" data-i18n="c3.o1Val">34.8%</span>
                   </div>
 
                   <div class="p-4 rounded-lg bg-surface border border-hairline flex items-center justify-between gap-3">
@@ -933,7 +979,7 @@
                       <div class="text-sm font-medium text-ink" data-i18n="c3.o2">B2B Tax Reform Demand Gen</div>
                       <div class="font-mono text-[11px] text-muted mt-0.5 tabular-nums" data-i18n="c3.o2s">72 / 604 GA4 visits</div>
                     </div>
-                    <span class="font-mono text-2xl font-semibold text-accent tabular-nums">11.9%</span>
+                    <span class="font-mono text-2xl font-semibold text-accent tabular-nums" data-i18n="c3.o2Val">11.9%</span>
                   </div>
                 </div>
               </div>
@@ -951,7 +997,7 @@
             </summary>
 
             <div class="pt-5 space-y-6 text-sm text-secondary leading-relaxed">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 print-cols-2">
                 <div>
                   <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.strategy">Strategy &amp; Key Decisions</h4>
                   <ul class="space-y-2 list-disc pl-4">
@@ -963,7 +1009,7 @@
                 </div>
 
                 <div>
-                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">4-Step System Architecture</h4>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">System Architecture</h4>
                   <ol class="space-y-2 list-decimal pl-4">
                     <li data-i18n="c3.a1"><strong>AI-assisted authoring:</strong> Vertical analysts edit copy via AI or internal panel, strictly scoped to their assigned brands.</li>
                     <li data-i18n="c3.a2"><strong>Automated QA &amp; signed admin approval:</strong> Validates brand rules, form schemas, tracking tags, and mobile speed prior to sign-off.</li>
@@ -986,7 +1032,7 @@
         ================================================================ -->
         <article id="case-4" class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 lg:p-10 elevate-card">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span class="font-mono text-xs font-semibold text-accent tracking-wider">CASE 04 · MARKETING OS &amp; PAID MEDIA OPS</span>
+            <span class="font-mono text-xs font-semibold text-accent tracking-wider" data-i18n="c4.eyebrow">CASE 04 · MARKETING OS &amp; PAID MEDIA OPS</span>
             <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-canvas border border-hairline text-secondary" data-i18n="c4.scope">Cross-Functional Workflow, Paid Media Governance &amp; Intake Operations</span>
           </div>
 
@@ -994,7 +1040,7 @@
           <p class="mt-1.5 text-xs font-mono text-muted" data-i18n="c4.role">Marketing Operations &amp; MarTech Builder · Translated raw vision for centralized ops and ad management into an MCP-powered platform and external API stack</p>
 
           <!-- Executive 3-Column Summary -->
-          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline">
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-xl bg-canvas border border-hairline print-cols-3">
             <div>
               <h4 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5" data-i18n="lbl.challenge">Challenge</h4>
               <p class="text-sm text-secondary leading-relaxed" data-i18n="c4.challenge">Stakeholder requests, creative execution, paid ad accounts, and revenue results lived in disconnected tools, hiding operational bottlenecks, preventing cross-account benchmarking, and keeping AI outside daily execution.</p>
@@ -1011,7 +1057,7 @@
 
           <!-- Visual Data Module: KPI Row + Horizontal Stacked Cycle-Time Bar -->
           <div class="mt-6 space-y-5">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 print-cols-4">
               <div class="p-3.5 rounded-xl bg-positiveSoft border border-positive/20">
                 <div class="font-mono text-xl font-semibold text-positive tabular-nums">+63%</div>
                 <div class="text-xs font-medium text-ink mt-1" data-i18n="c4.k1m">Q3 → Q4 Output</div>
@@ -1066,19 +1112,19 @@
             </summary>
 
             <div class="pt-5 space-y-6 text-sm text-secondary leading-relaxed">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 print-cols-2">
                 <div>
                   <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.strategy">Strategy &amp; Key Decisions</h4>
                   <ul class="space-y-2 list-disc pl-4">
                     <li data-i18n="c4.s1"><strong>Single operational backbone:</strong> Unified tasks, messaging, ad monitoring, AI agents, and content pipelines on one database and permissions model.</li>
                     <li data-i18n="c4.s2"><strong>AI with the user's badge:</strong> 400+ MCP actions strictly inherit each user's UI permissions.</li>
-                    <li data-i18n="c4.s3"><strong>Telemetry-driven intake redesign:</strong> Proved upstream prioritization was the next lever after Q3→Q4 gains, motivating the newly launched AI-assisted Request Portal.</li>
+                    <li data-i18n="c4.s3"><strong>Telemetry-driven intake redesign:</strong> Proved upstream prioritization was the next lever after Q3 → Q4 gains, motivating the newly launched AI-assisted Request Portal.</li>
                     <li data-i18n="c4.s4"><strong>Human-in-the-loop paid media:</strong> AI monitors hourly spend caps and proposes optimizations with rationale, expected impact, and rollback steps, while all new ads launch paused and only admins can activate spend or raise budgets.</li>
                   </ul>
                 </div>
 
                 <div>
-                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">4-Step System Architecture</h4>
+                  <h4 class="font-semibold text-ink mb-2" data-i18n="lbl.arch">System Architecture</h4>
                   <ol class="space-y-2 list-decimal pl-4">
                     <li data-i18n="c4.a1"><strong>Execution &amp; accountability cards:</strong> Track owners, deadlines (with mandatory justification for reschedules), asset approvals, and cycle-time splits.</li>
                     <li data-i18n="c4.a2"><strong>Newly launched AI-assisted Request Portal:</strong> Interviews stakeholders to build structured briefs and routes them for manager approval prior to triage.</li>
@@ -1105,7 +1151,7 @@
         <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink tracking-tight mt-1.5" data-i18n="lab.title">AI Lab Spotlight: Automated Audio &amp; Video Pipelines</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 print-cols-2">
         <!-- Card 1: Daily Market Briefing -->
         <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-7 elevate-card flex flex-col justify-between">
           <div>
@@ -1137,7 +1183,7 @@
 
       <div class="mt-4 p-4 rounded-xl bg-surface border border-hairline flex flex-wrap items-center gap-2">
         <span class="font-mono text-[11px] uppercase tracking-wider text-muted mr-1" data-i18n="lbl.tools">Ecosystem &amp; Tools:</span>
-        <span class="font-mono text-[11px] text-secondary">Claude · ElevenLabs · HyperFrames · ffmpeg · Transistor · Spotify &amp; WhatsApp Automation</span>
+        <span class="font-mono text-[11px] text-secondary" data-i18n="lab.tools">Claude · ElevenLabs · HyperFrames · ffmpeg · Transistor · Spotify &amp; WhatsApp Automation</span>
       </div>
     </section>
 
@@ -1148,7 +1194,7 @@
         <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink tracking-tight mt-1.5" data-i18n="prin.title">How I Build &amp; Govern Systems</h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 print-cols-2">
         <div class="bg-surface border border-hairline rounded-2xl p-6 elevate-card">
           <span class="font-mono text-xs font-semibold text-accent">01</span>
           <h3 class="font-semibold text-base text-ink mt-2 mb-2" data-i18n="prin.p1Title">Revenue Ledger Over Vanity Metrics</h3>
@@ -1272,12 +1318,13 @@
         'quick.c4': '04 Marketing OS',
 
         'hero.badge': 'Growth, MarTech & AI Operations Builder',
-        'hero.title': 'I turn complex marketing problems into production AI and MarTech systems that drive B2B revenue.',
+        'hero.title': 'I turn complex marketing problems into production AI and MarTech systems that drive B2B\u00A0revenue.',
         'hero.bio': 'Working directly with Marketing Leadership on priorities and business goals, I take open strategic challenges and own everything from 0-to-1 architecture and external API integrations to production rollout. Over the past year across a multi-vertical B2B SaaS operation, I built and shipped a connected stack covering 24/7 conversational AI acquisition, production AI quality gates, a self-service landing page factory, and an MCP-powered Marketing OS.',
         'hero.ctaCases': 'Explore Case Studies',
         'hero.ctaPdf': 'Save Executive PDF',
         'hero.emailLabel': 'gustavopilotti@gmail.com',
 
+        'kpi.k1Val': '14.5%',
         'kpi.k1Title': 'New B2B customers originated',
         'kpi.k1Sub': '~1 in 7 annual closed-won deals',
         'kpi.k2Title': 'Median AI first response',
@@ -1318,18 +1365,22 @@
         'lbl.tools': 'Ecosystem & Tools:',
 
         // Case 01
+        'c1.eyebrow': 'CASE 01 · ACQUISITION &amp; ATTRIBUTION',
         'c1.scope': 'Multi-Vertical B2B SaaS · WhatsApp, CRM, Paid Media',
         'c1.title': 'Conversational AI Acquisition & Full-Funnel Attribution',
         'c1.role': 'MarTech & AI Operations Builder · 0-to-1 architecture, external integrations, and production ownership',
         'c1.challenge': 'High-intent B2B leads arriving outside business hours (29% after hours, 9% weekends) went cold before manual follow-up, while an end-to-end funnel audit uncovered 585 qualified conversations that never became CRM deals.',
         'c1.solution': 'Conceived and built the operational routing, classification, and enrichment engine, configuring end-to-end integrations across WhatsApp Business, a 24/7 conversational AI agent, CRM round-robin routing, strict SLA alerts, and conversion-signal auditing.',
         'c1.impact': 'Originated <strong>14.5% of all new B2B customers</strong> (~1 in 7) and <strong>13.9% of new first-year contract revenue</strong> (13.3% of new MRR), with a <strong>14-second</strong> median first response, <strong>94.7%</strong> Sales handoff reliability, and <strong>~425 estimated hours</strong> of SDR capacity returned.',
+        'c1.k1Val': '14.5%',
         'c1.k1m': 'New Customers',
         'c1.k1c': '~1 in 7 annual deals',
+        'c1.k2Val': '13.9%',
         'c1.k2m': 'First-Year Revenue',
         'c1.k2c': '13.3% of new MRR',
         'c1.k3m': 'Median Response',
         'c1.k3c': '90% within 39 seconds',
+        'c1.k4Val': '94.7%',
         'c1.k4m': 'Sales Handoff',
         'c1.k4c': '4-week rolling (>90% Nov)',
         'c1.k5m': 'SDR Time Saved',
@@ -1357,6 +1408,7 @@
         'c1.tools': 'WhatsApp Business · Conversational AI Platform · Custom Marketing OS · CRM Sync Middleware · Bitrix24 · Meta CAPI & Google Ads Offline Conversions',
 
         // Case 02
+        'c2.eyebrow': 'CASE 02 · AI GOVERNANCE &amp; EVALS',
         'c2.scope': 'Customer-Facing Conversational AI & Team-Wide LLM Standards',
         'c2.title': 'Production AI Governance & Evaluation Framework',
         'c2.role': 'AI Operations Builder · 0-to-1 evaluation suite design, multi-model orchestration, and governance protocol',
@@ -1366,9 +1418,13 @@
         'c2.vizTitle': 'Staging Benchmark: Legacy vs. v2 Architecture',
         'c2.leg': 'Legacy',
         'c2.b1': 'Overall Pass Rate (22 Criteria)',
+        'c2.b1Val': '40% → 72% (+32 pp)',
         'c2.b2': 'Brand Voice Adherence',
+        'c2.b2Val': '12% → 95% (+83 pp)',
         'c2.b3': 'Commercial Quality',
+        'c2.b3Val': '31% → 69% (+38 pp)',
         'c2.costTag': 'COST GOVERNANCE',
+        'c2.costVal': '88% → 15% cap',
         'c2.costDesc': 'Diagnosed 88% unthrottled testing overhead in monthly AI spend. Instituted tiered pre-checks plus a hard 15% production ceiling with pre-run cost estimation before every eval cycle.',
         'c2.note': 'Methodological note: Controlled staging simulator metrics validating release readiness prior to live traffic exposure, independent of full-year historical sales attribution.',
         'c2.s1': '<strong>Zero-regression automated release gate:</strong> Blocks any candidate underperforming live production and always requires named human approval before publication.',
@@ -1383,6 +1439,7 @@
         'c2.tools': 'Custom Evaluation Suite · Multi-Provider LLMs (Claude + Secondary Judge Models) · Staging Sandbox · Versioned Knowledge Base · Encrypted Secrets Vault',
 
         // Case 03
+        'c3.eyebrow': 'CASE 03 · WEB &amp; MOBILE CRO',
         'c3.scope': 'Multi-Vertical B2B Acquisition Ecosystem',
         'c3.title': 'Self-Service Landing Page Factory & Mobile Performance (CRO)',
         'c3.role': 'Web Strategy, CRO & MarTech Builder · Turned leadership\'s challenge to standardize LPs and web decks into a 0-to-1 self-service platform',
@@ -1391,6 +1448,7 @@
         'c3.impact': 'Shipped <strong>19 segment-specific LPs</strong> (5-day median to full sign-off), cut mobile first-screen load times by <strong>64%</strong> on web sales decks (3.3s → 1.2s; lab PageSpeed 68 to 73 → 86 to 96), engineered new LPs at <strong>89 to 95 mobile PageSpeed</strong> (new site preview at 98; 100/100 accessibility), and drove <strong>34.8%</strong> webinar and <strong>11.9%</strong> B2B demand-gen conversion rates.',
         'c3.pATitle': 'Panel A · Performance Benchmarks (Separated by Asset)',
         'c3.a1Tag': 'Web Sales Decks',
+        'c3.a1Val': '3.3s → 1.2s (-64%)',
         'c3.a1Sub': 'First-screen load · Lighthouse 68 to 73 → 86 to 96',
         'c3.a2Tag': 'New Segmented LPs',
         'c3.a2Val': '89 to 95 PageSpeed',
@@ -1400,8 +1458,10 @@
         'c3.velNote': 'First live versions frequently shipped same day; scores reflect Google Lighthouse mobile lab measurements.',
         'c3.pBTitle': 'Panel B · Digital Offer Conversion',
         'c3.o1': 'Webinar Capture',
+        'c3.o1Val': '34.8%',
         'c3.o1s': '192 / 551 GA4 visits',
         'c3.o2': 'B2B Tax Reform Demand Gen',
+        'c3.o2Val': '11.9%',
         'c3.o2s': '72 / 604 GA4 visits',
         'c3.oNote': 'GA4 visits vs. verified central database leads, separated cleanly by offer intent.',
         'c3.s1': '<strong>Creative freedom inside locked guardrails:</strong> Decoupled copy from layout while enforcing brand systems, exact LGPD consent text logging, unified form catalog, and automatic GA4 tagging.',
@@ -1415,6 +1475,7 @@
         'c3.tools': 'Next.js / React (SSR) · Supabase · Automated Cloud CI/CD · GA4 · Google Search Console · PageSpeed Insights · CRM Automation Integrations',
 
         // Case 04
+        'c4.eyebrow': 'CASE 04 · MARKETING OS &amp; PAID MEDIA OPS',
         'c4.scope': 'Cross-Functional Workflow, Paid Media Governance & Intake Operations',
         'c4.title': 'AI-Native Marketing OS & Paid Media Operations',
         'c4.role': 'Marketing Operations & MarTech Builder · Translated raw vision for centralized ops and ad management into an MCP-powered platform and external API stack',
@@ -1436,7 +1497,7 @@
         'c4.vizNote': 'Diagnostic driver: uncovering 53% queue wait proved upstream prioritization, not faster creative output, was the next lever, directly motivating the newly launched AI-assisted Request Portal.',
         'c4.s1': '<strong>Single operational backbone:</strong> Unified tasks, messaging, ad monitoring, AI agents, and content pipelines on one database and permissions model.',
         'c4.s2': '<strong>AI with the user\'s badge:</strong> 400+ MCP actions strictly inherit each user\'s UI permissions.',
-        'c4.s3': '<strong>Telemetry-driven intake redesign:</strong> Proved upstream prioritization was the next lever after Q3→Q4 gains, motivating the newly launched AI-assisted Request Portal.',
+        'c4.s3': '<strong>Telemetry-driven intake redesign:</strong> Proved upstream prioritization was the next lever after Q3 → Q4 gains, motivating the newly launched AI-assisted Request Portal.',
         'c4.s4': '<strong>Human-in-the-loop paid media:</strong> AI monitors hourly spend caps and proposes optimizations with rationale, expected impact, and rollback steps, while all new ads launch paused and only admins can activate spend or raise budgets.',
         'c4.a1': '<strong>Execution &amp; accountability cards:</strong> Track owners, deadlines (with mandatory justification for reschedules), asset approvals, and cycle-time splits.',
         'c4.a2': '<strong>Newly launched AI-assisted Request Portal:</strong> Interviews stakeholders to build structured briefs and routes them for manager approval prior to triage.',
@@ -1454,6 +1515,7 @@
         'lab.c2Badge': '-50% stops',
         'lab.c2Title': 'AI-Assisted Video Editing Pipeline',
         'lab.c2Desc': 'Standardized raw-to-final testimonial production (automated cutting, color, motion graphics, brand-compliant captions) organized around three fixed batch checkpoints (cut plan, full preview, final delivery), cutting approval stops from <strong>6 → 3</strong> and compression passes from <strong>up to 6 → 2</strong>, paired with disciplined portfolio hygiene (reusable templates, cleanly sunsetting underperforming formats without losing core infrastructure).',
+        'lab.tools': 'Claude · ElevenLabs · HyperFrames · ffmpeg · Transistor · Spotify & WhatsApp Automation',
 
         // Operating Principles
         'prin.eyebrow': 'OPERATING PRINCIPLES',
@@ -1494,16 +1556,17 @@
         'nav.menuTitle': 'Navegação',
         'quick.c1': '01 Aquisição',
         'quick.c2': '02 Governança IA',
-        'quick.c3': '03 LP Factory',
+        'quick.c3': '03 Fábrica de LPs',
         'quick.c4': '04 Marketing OS',
 
         'hero.badge': 'Growth, MarTech & AI Operations Builder',
-        'hero.title': 'Transformo problemas complexos de marketing em sistemas de IA e MarTech que geram receita B2B.',
+        'hero.title': 'Transformo problemas complexos de marketing em sistemas de IA e MarTech que geram receita\u00A0B2B.',
         'hero.bio': 'Atuando em parceria direta com a liderança de Marketing na definição de prioridades e metas, recebo desafios estratégicos abertos e conduzo tudo da arquitetura de 0 a 1 e integrações externas via API até a operação em produção. No último ano em uma operação B2B SaaS multi-vertical, construí e coloquei no ar uma pilha conectada que vai da aquisição conversacional 24/7 com IA aos portões de qualidade em produção, fábrica própria de landing pages e um Marketing OS operado via MCP.',
         'hero.ctaCases': 'Ver Cases',
         'hero.ctaPdf': 'Salvar PDF Executivo',
         'hero.emailLabel': 'gustavopilotti@gmail.com',
 
+        'kpi.k1Val': '14,5%',
         'kpi.k1Title': 'Novos clientes B2B originados',
         'kpi.k1Sub': '~1 em cada 7 contratos do ano',
         'kpi.k2Title': 'Mediana de 1ª resposta da IA',
@@ -1544,18 +1607,22 @@
         'lbl.tools': 'Ecossistema e Ferramentas:',
 
         // Case 01
+        'c1.eyebrow': 'CASE 01 · AQUISIÇÃO E ATRIBUIÇÃO',
         'c1.scope': 'SaaS B2B Multi-Vertical · WhatsApp, CRM e Mídia Paga',
         'c1.title': 'Aquisição Conversacional com IA e Atribuição de Funil Completo',
         'c1.role': 'MarTech & AI Operations Builder · Arquitetura de 0 a 1, integrações externas e operação em produção',
         'c1.challenge': 'Leads B2B de alta intenção fora do horário comercial (29% após o expediente e 9% nos fins de semana) esfriavam antes do atendimento humano, enquanto uma auditoria de ponta a ponta revelou 585 conversas qualificadas que nunca viraram negócio no CRM.',
         'c1.solution': 'Concebi e construí o motor operacional de classificação, enriquecimento e roteamento, configurando ponta a ponta as integrações com WhatsApp Business, agente de IA 24/7, rodízio no CRM, alertas rígidos de SLA e auditoria de sinais de conversão.',
         'c1.impact': 'Originou <strong>14,5% dos novos clientes B2B do ano</strong> (~1 em cada 7) e <strong>13,9% da receita nova de primeiro ano</strong> (13,3% do novo MRR), com mediana de <strong>14 segundos</strong> na primeira resposta, <strong>94,7%</strong> de entrega ao comercial e <strong>~425 horas estimadas</strong> devolvidas ao pré-vendas.',
+        'c1.k1Val': '14,5%',
         'c1.k1m': 'Novos Clientes',
         'c1.k1c': '~1 em cada 7 no ano',
+        'c1.k2Val': '13,9%',
         'c1.k2m': 'Receita 1º Ano',
         'c1.k2c': '13,3% do novo MRR',
         'c1.k3m': 'Mediana 1ª Resposta',
         'c1.k3c': '90% em até 39 segundos',
+        'c1.k4Val': '94,7%',
         'c1.k4m': 'Entrega ao CRM',
         'c1.k4c': 'Janela 4 sem (>90% nov)',
         'c1.k5m': 'Horas de SDR Salvas',
@@ -1583,6 +1650,7 @@
         'c1.tools': 'WhatsApp Business · Plataforma de IA Conversacional · Marketing OS Próprio · Middleware CRM · Bitrix24 · Meta CAPI e Conversões Offline Google Ads',
 
         // Case 02
+        'c2.eyebrow': 'CASE 02 · GOVERNANÇA E AVALIAÇÃO DE IA',
         'c2.scope': 'Agente Comercial em Produção e Padrões de IA para o Time',
         'c2.title': 'Governança e Framework de Avaliação de IA em Produção',
         'c2.role': 'AI Operations Builder · Desenho de 0 a 1 da suíte de avaliação, orquestração multimodelo e protocolo de governança',
@@ -1592,10 +1660,14 @@
         'c2.vizTitle': 'Benchmark em Homologação: Legado vs. Arquitetura v2',
         'c2.leg': 'Legado',
         'c2.b1': 'Aprovação Geral (22 Critérios)',
+        'c2.b1Val': '40% → 72% (+32 p.p.)',
         'c2.b2': 'Aderência de Voz da Marca',
+        'c2.b2Val': '12% → 95% (+83 p.p.)',
         'c2.b3': 'Qualidade Comercial',
+        'c2.b3Val': '31% → 69% (+38 p.p.)',
         'c2.costTag': 'GOVERNANÇA DE CUSTO',
-        'c2.costDesc': 'Diagnosticado 88% de gasto sem trava em testes no consumo mensal de IA. Instituídas pré-checagens em degraus e teto rígido de 15% da produção com estimativa prévia antes de cada rodada.',
+        'c2.costVal': '88% → 15% teto',
+        'c2.costDesc': 'Identificou 88% de gasto sem trava em testes no consumo mensal de IA. Instituídas pré-checagens em degraus e teto rígido de 15% da produção com estimativa prévia antes de cada rodada.',
         'c2.note': 'Nota metodológica: Métricas controladas de simulador em homologação para validar prontidão antes do tráfego real, independentes da atribuição histórica anual de vendas.',
         'c2.s1': '<strong>Portão automático de regressão zero:</strong> Bloqueia qualquer candidata abaixo da produção e exige sempre aprovação nominal humana antes de publicar.',
         'c2.s2': '<strong>Isolamento em sandbox de homologação:</strong> Nunca testa alterações de prompt ou base em leads reais.',
@@ -1609,6 +1681,7 @@
         'c2.tools': 'Suíte Própria de Evals · LLMs Multimodelo (Claude + Modelos Juízes) · Sandbox de Homologação · Base Versionada · Cofre Criptografado de Chaves',
 
         // Case 03
+        'c3.eyebrow': 'CASE 03 · WEB E CRO MOBILE',
         'c3.scope': 'Ecossistema Web de Aquisição B2B Multi-Vertical',
         'c3.title': 'Fábrica Própria de Landing Pages e Performance Mobile (CRO)',
         'c3.role': 'Web Strategy, CRO & MarTech Builder · Transformei o desafio aberto da liderança de padronizar LPs e apresentações em uma plataforma completa de 0 a 1',
@@ -1617,6 +1690,7 @@
         'c3.impact': '<strong>19 LPs por segmento</strong> no ar (mediana de 5 dias até aprovação final), redução de <strong>64%</strong> na primeira tela de apresentações web (3,3s → 1,2s; PageSpeed mobile de laboratório 68 a 73 → 86 a 96), novas LPs nascendo entre <strong>89 e 95</strong> (prévia do site novo em 98; 100/100 acessibilidade) e conversões de <strong>34,8%</strong> em webinar e <strong>11,9%</strong> em geração de demanda B2B.',
         'c3.pATitle': 'Painel A · Benchmarks de Performance (Separados por Ativo)',
         'c3.a1Tag': 'Apresentações Web',
+        'c3.a1Val': '3,3s → 1,2s (-64%)',
         'c3.a1Sub': '1ª tela mobile · Lighthouse 68 a 73 → 86 a 96',
         'c3.a2Tag': 'Novas LPs Segmentadas',
         'c3.a2Val': 'PageSpeed 89 a 95',
@@ -1626,8 +1700,10 @@
         'c3.velNote': 'Primeiras versões frequentemente no ar no mesmo dia; notas de laboratório mobile no Google Lighthouse.',
         'c3.pBTitle': 'Painel B · Conversão Digital por Oferta',
         'c3.o1': 'Captura de Webinar',
+        'c3.o1Val': '34,8%',
         'c3.o1s': '192 / 551 visitas GA4',
         'c3.o2': 'Demanda B2B Reforma Tributária',
+        'c3.o2Val': '11,9%',
         'c3.o2s': '72 / 604 visitas GA4',
         'c3.oNote': 'Visitas GA4 vs. leads validados no banco central, separados por intenção da oferta.',
         'c3.s1': '<strong>Liberdade criativa dentro de travas:</strong> Copy desacoplado do layout garantindo identidade visual, registro literal de aceite LGPD, catálogo único de formulários e tags GA4 automáticas.',
@@ -1641,6 +1717,7 @@
         'c3.tools': 'Next.js / React (SSR) · Supabase · CI/CD em Nuvem · GA4 · Google Search Console · PageSpeed Insights · Integrações de Automação CRM',
 
         // Case 04
+        'c4.eyebrow': 'CASE 04 · MARKETING OS E MÍDIA PAGA',
         'c4.scope': 'Fluxo Cross-Funcional, Governança de Mídia Paga e Entrada de Demandas',
         'c4.title': 'Marketing OS Nativo em IA e Operações de Mídia Paga',
         'c4.role': 'Marketing Operations & MarTech Builder · Transformei a visão aberta de centralizar operações e mídia paga em uma plataforma com MCP e APIs externas ponta a ponta',
@@ -1662,7 +1739,7 @@
         'c4.vizNote': 'Diagnóstico decisivo: provar 53% de fila mostrou que priorizar na entrada, e não produzir mais rápido, era a próxima alavanca, motivando o recém-lançado Portal de Solicitações com IA.',
         'c4.s1': '<strong>Espinha dorsal única:</strong> Unificou tarefas, avisos, monitoramento de anúncios, agentes de IA e esteiras de conteúdo no mesmo banco e modelo de permissões.',
         'c4.s2': '<strong>IA com o crachá do usuário:</strong> 400+ ações via MCP herdam estritamente as permissões de tela de cada pessoa.',
-        'c4.s3': '<strong>Redesenho de entrada guiado por telemetria:</strong> Provou que priorização na entrada era a próxima alavanca após os ganhos de Q3→Q4, fundamentando o Portal com IA.',
+        'c4.s3': '<strong>Redesenho de entrada guiado por telemetria:</strong> Provou que priorização na entrada era a próxima alavanca após os ganhos do 3º → 4º Tri, fundamentando o Portal com IA.',
         'c4.s4': '<strong>Mídia paga human-in-the-loop:</strong> IA vigia tetos horários e propõe ajustes com motivo, impacto esperado e plano de reversão, enquanto todo anúncio nasce pausado e só admins ativam verba ou sobem orçamento.',
         'c4.a1': '<strong>Cards de execução e rastreabilidade:</strong> Controlam donos, prazos (com justificativa obrigatória para alterações), aprovações de peças e divisão de ciclo.',
         'c4.a2': '<strong>Portal de Solicitações com IA (recém-lançado):</strong> Entrevista solicitantes para montar briefings estruturados e envia para aval do gestor antes da triagem.',
@@ -1672,7 +1749,7 @@
 
         // AI Lab Spotlight
         'lab.eyebrow': 'DESTAQUE AI LAB',
-        'lab.title': 'AI Lab Spotlight: Esteiras Automatizadas de Áudio e Vídeo',
+        'lab.title': 'AI Lab: Esteiras Automatizadas de Áudio e Vídeo',
         'lab.c1Tag': 'ESTEIRA DE ÁUDIO',
         'lab.c1Title': 'Boletim Diário de Mercado',
         'lab.c1Desc': 'Fluxo noturno automatizado (coleta em fontes → roteiro → voz clonada autorizada da liderança → revisão de áudio e trilha → distribuição agendada) gerando às 19h e entregando às 7h20. Entregou <strong>60 / 60 dias úteis consecutivos</strong> sem falhar uma edição.',
@@ -1680,6 +1757,7 @@
         'lab.c2Badge': '-50% paradas',
         'lab.c2Title': 'Esteira de Edição de Vídeo com IA',
         'lab.c2Desc': 'Produção padronizada de depoimentos do bruto ao final (corte automático, cor, motion graphics, legendas no manual da marca) em três paradas fixas em lote (plano de corte, prévia completa, entrega final), cortando aprovações de <strong>6 → 3</strong> e recompressões de <strong>até 6 → 2</strong>, com disciplina de portfólio (modelos reutilizáveis, encerrando formatos sem retorno sem perder a infraestrutura).',
+        'lab.tools': 'Claude · ElevenLabs · HyperFrames · ffmpeg · Transistor · Automação Spotify e WhatsApp',
 
         // Operating Principles
         'prin.eyebrow': 'PRINCÍPIOS DE OPERAÇÃO',
@@ -1700,7 +1778,7 @@
         'contact.copyBtn': 'gustavopilotti@gmail.com',
         'contact.sendBtn': 'Enviar E-mail',
         'contact.pdfBtn': 'Salvar PDF Executivo',
-        'contact.nda': 'Conformidade com NDA: nomes de empresa, identificadores internos de marcas/ferramentas e valores exatos de receita foram omitidos por padrão.',
+        'contact.nda': 'Conformidade com NDA: nomes de empresas, identificadores internos de marcas/ferramentas e valores exatos de receita foram omitidos por padrão.',
 
         copiedInline: 'Copiado!',
         toastCopied: 'gustavopilotti@gmail.com copiado para a área de transferência',
